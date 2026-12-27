@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproducible auxiliary tests for PROOF.md. Python 3, standard library only.
+"""Checks for the multi-speed, elastic and optical calculations. Python 3, standard library only.
 
 Exact groups use integers or fractions. The numerical groups are diagnostics.
 No external data, network, shell, environment settings or Python asserts.
@@ -7,7 +7,7 @@ No external data, network, shell, environment settings or Python asserts.
 from bisect import bisect_right
 from fractions import Fraction as F
 from math import atan, atan2, comb, cos, e, exp, fsum, isfinite, isqrt, pi, sin, sqrt
-from itertools import combinations, product
+from itertools import combinations, permutations, product
 from functools import lru_cache
 
 
@@ -552,13 +552,424 @@ def crystal():
     print(f"PASS numerical crystal first variation, paired angles, compensator, max sampled |D2-D1|/h {max(sizes):.6f}")
 
 
+def area_derivatives():
+    """Differentiate the unit-shear quotients at zero over the rationals.
+
+    Store a first jet as (value, derivative). After clearing denominators,
+    each target is polynomial in g of degree at most four.
+    """
+    def times(*jets):
+        a, da = 1, 0
+        for b, db in jets:
+            a, da = a*b, a*db+da*b
+        return a, da
+
+    def derivative(num, den):
+        a, da = num
+        b, db = den
+        return (da*b - a*db)/(b*b)
+
+    for j in range(1, 12):
+        g = F(j, 16)
+        w = (F(1), -(1+g)/2)
+        d = derivative((-1-g, 2*g), times((-1-g, g), w))
+        r = (16*(g-1), 8*(3-2*g))
+        f = derivative(times((2*(1-g), g-3), (8, 4*w[1]-4)),
+                       times((-2, 1), r, w))
+        check(-2*d+2*g/(1+g)-g-2 == -(2*g*g+g+3)/(1+g),
+              "clamped coefficient derivative")
+        check(-8*f-g+4 == (2*g*g-3*g+3)/(1-g),
+              "free coefficient derivative")
+    print("PASS both unit-shear area identities on 11 exact interpolation nodes")
+
+
+optical_checks = 0
+
+
+def optical_check(ok, name):
+    global optical_checks
+    if not ok:
+        raise ArithmeticError(name)
+    optical_checks += 1
+
+
+def add(x, y):
+    return tuple(a+b for a, b in zip(x, y))
+
+
+def sub(x, y):
+    return tuple(a-b for a, b in zip(x, y))
+
+
+def scale_vector(c, x):
+    return tuple(c*a for a in x)
+
+
+def dot(x, y):
+    return sum(a*b for a, b in zip(x, y))
+
+
+def norm2(x):
+    return dot(x, x)
+
+
+def transpose(A):
+    return tuple(zip(*A))
+
+
+def mat(A, B):
+    return tuple(tuple(dot(x, y) for y in transpose(B)) for x in A)
+
+
+def det(A):
+    if len(A) == 1:
+        return A[0][0]
+    return sum((-1)**j*c*det(tuple(row[:j]+row[j+1:] for row in A[1:]))
+               for j, c in enumerate(A[0]) if c)
+
+
+def flux(p, a, b, row):
+    H = b*b-p*p
+
+    def boundary(z):
+        if row == "D":
+            return ((p, -z*b), (z*a, p))
+        return ((2*z*p*a, -H), (H, 2*z*p*b))
+
+    A, B = boundary(1), boundary(-1)
+    d = det(A)
+    optical_check(d == (p*p+a*b if row == "D" else H*H+4*p*p*a*b) > 0,
+          "outgoing determinant")
+    (x, y), (z, t) = A
+    R = mat(((-t/d, y/d), (z/d, -x/d)), B)
+    optical_check(mat(A, R) == tuple(scale_vector(-1, r) for r in B), "reflection equation")
+    W = ((a, 0), (0, b))
+    optical_check(mat(mat(transpose(R), W), R) == W, "flux conservation")
+    q = 4*p*p*a*b/d**2 if row == "D" else 16*p*p*a*b*H*H/d**2
+    optical_check(R[1][0]*R[0][1] == -q and 0 <= q <= 1, "ordered trace")
+    return q
+
+
+def cmul(u, v):
+    a, b = u
+    c, d = v
+    return a*c-b*d, a*d+b*c
+
+
+def elastic():
+    for p, a, b in product(range(6), range(1, 5), range(5, 8)):
+        for row in ("D", "F"):
+            q = flux(F(p), F(a), F(b), row)
+            optical_check((q == 0) == (p == 0 or (row == "F" and p == b)),
+                  "zero conversion angle")
+    p, a, b = map(F, (2, 1, 4))
+    g = (p*p+a*a)/(p*p+b*b)
+    optical_check(g == F(1, 4), "material ratio")
+    optical_check(-(2*g*g+g+3)/(1+g) == -F(27, 10) and
+          (2*g*g-3*g+3)/(1-g) == F(19, 6), "16 pi mu times b")
+    optical_check((flux(p, a, b, "D"), flux(p, a, b, "F")) == (1, F(144, 169)),
+          "ball conversion")
+    turns = [((p*p-r*r)/(p*p+r*r), 2*p*r/(p*p+r*r)) for r in (a, b)]
+    pair = cmul(*turns)
+    optical_check(pair == (-1, 0) and cmul(pair, pair) == (1, 0), "PSPS closes")
+    for rot in turns:
+        sq = cmul(rot, rot)
+        optical_check(cmul(sq, sq) != (1, 0), "pure fourth does not close")
+    optical_check(-4*(1/a+1/b) == -5, "nonzero twist")
+    # At the ball's wall the momentum (eta, normal) is in a rotating
+    # tangent/inward frame. Sum the actual chord times and contact terms.
+    X, T = (F(1), F(0)), (F(0), F(1))
+    flight = action = 0
+    for i in (0, 1, 0, 1):
+        u = (a, b)[i]
+        P = sub(scale_vector(p, T), scale_vector(u, X))
+        Y = cmul(X, turns[i])
+        U = cmul(T, turns[i])
+        optical_check(dot(P, U) == p and dot(P, Y) == u, "arrival signs")
+        out = sub(scale_vector(p, U), scale_vector((b, a)[i], Y))
+        flight += dot(P, sub(Y, X))
+        action += dot(sub(P, out), Y)
+        X, T = Y, U
+    optical_check(flight == action == 20 and X == (1, 0), "optical action")
+
+
+def pinched_metric():
+    p0, p1 = F(67, 128), F(68, 128)
+    optical_check((p0, p1) == (F(1, 2)+F(3, 128), F(1, 2)+F(4, 128)),
+          "upper plateau")
+    optical_check(F(15, 64)*(1+F(1, 128)) < p0/2 < p1/2 < F(15, 32),
+          "lower plateau")
+    lo, hi = F(1, 4), F(3, 10)
+    optical_check(lo < p0*p0 < p1*p1 < hi, "p^2 bracket")
+    optical_check(F(3, 2)**2 < (1-hi)*(4-hi) < (1-lo)*(4-lo) < 4, "ab bracket")
+    optical_check(3 < 4-2*hi < 4-2*lo < 4, "H bracket")
+    for x, y, lower in [(lo/2, hi/F(3, 2), F(32, 81)),
+                        (4*lo*F(3, 2)/16, 4*hi*2/9, F(384, 1225))]:
+        optical_check(0 < x < y < 1 and 4*x/(1+x)**2 == lower > F(1, 4),
+              "q monotone bounds")
+    optical_check(F(22, 78) > F(1, 4), "phase loss bound")
+    optical_check(F(4, 8)*(p1*p1-p0*p0)/2/4/4 == F(135, 1048576),
+          "pi times detuning bound")
+
+
+def apply_diagonal(d, x):
+    return tuple(a*b for a, b in zip(d, x))
+
+
+def discr(d, X, v, const=1):
+    N = apply_diagonal(d, X)
+    return dot(v, N)**2-(dot(X, N)-const)*dot(v, apply_diagonal(d, v))
+
+
+def advance(line, d, r):
+    X, v = line
+    h = (r-dot(v, apply_diagonal(d, X)))/dot(v, apply_diagonal(d, v))
+    P = add(X, scale_vector(h, v))
+    N = apply_diagonal(d, P)
+    optical_check(dot(N, P) == 1 and dot(v, N) == r, "ordered contact")
+    w = sub(v, scale_vector(2*r/norm2(N), N))
+    optical_check(norm2(w) == norm2(v) and dot(w, N) == -r, "reflected pairing")
+    return (P, w), dot(sub(v, w), P)
+
+
+def line_key(line):
+    X, v = line
+    return v, sub(X, scale_vector(dot(X, v)/norm2(v), v))
+
+
+def unit(s, t):
+    return scale_vector(F(1, 1+s*s+t*t), (2*s, 2*t, 1-s*s-t*t))
+
+
+def confocals():
+    # Signed axes here are all positive. Their squared differences are D.
+    for D, params in product((1, 3, 5), ((3, 4, 7), (4, 4, 6))):
+        L = tuple((m-F(D, m))/2 for m in params)
+        U = tuple((m+F(D, m))/2 for m in params)
+        A, B = [tuple(1/t**2 for t in r) for r in (L, U)]
+        optical_check(all(1/b-1/a == D for a, b in zip(A, B)), "confocal shift")
+        for s, t in ((1, 2), (-2, 3), (3, 1), (2, -3)):
+            X, Y = apply_diagonal(L, unit(s, t)), apply_diagonal(U, unit(-t, s+1))
+            v = sub(Y, X)
+            start = (X, v)
+            N = apply_diagonal(A, X)
+            r, l = dot(v, N), dot(v, apply_diagonal(B, Y))
+            optical_check(r*l != 0, "non-grazing input")
+            optical_check(discr(A, X, v) == r*r and discr(B, X, v) == l*l,
+                  "initial discriminants")
+            # Check the compressed inverse identity in (A.2).
+            W = tuple(1/(1+D*a) for a in A)
+            WN = apply_diagonal(W, N)
+            beta = dot(N, WN)
+            y = sub(v, scale_vector(r/norm2(N), N))
+            Cy = sub(apply_diagonal(W, y), scale_vector(dot(WN, y)/beta, WN))
+            AC = apply_diagonal(A, Cy)
+            TC = sub(AC, scale_vector(dot(AC, N)/norm2(N), N))
+            optical_check(dot(Cy, N) == 0 and add(Cy, scale_vector(D, TC)) == y, "compression")
+            optical_check(discr(B, X, v) == beta*(norm2(v)-dot(y, Cy)), "cut form")
+            for i, j in product((-1, 1), repeat=2):
+                first, h1 = advance(start, A, i*r)
+                other, h2 = advance(start, B, j*l)
+                optical_check(discr(B, *first) == l*l and discr(A, *other) == r*r,
+                      "other confocal determinant")
+                left, h3 = advance(first, B, j*l)
+                right, h4 = advance(other, A, i*r)
+                optical_check(line_key(left) == line_key(right) and h1+h3 == h2+h4,
+                      "commuting ordered advances with action")
+                back, h5 = advance(first, A, -i*r)
+                optical_check(line_key(back) == line_key(start) and h1+h5 == 0,
+                      "inverse sign")
+
+
+
+def marked_flips():
+    """Recover the output of the two halves in (A.3), including the action."""
+    d = (F(1, 25), F(1, 9), F(1, 16))
+    X = (F(5), F(0), F(0))
+    N = apply_diagonal(d, X)
+
+    def power(start, exponent, r):
+        line, action = start, 0
+        sign = 1 if exponent > 0 else -1
+        for _ in range(abs(exponent)):
+            line, h = advance(line, d, sign*r)
+            action += h
+        return line, action
+
+    def project(line, target):
+        # Select the requested root and retain just position and tangent.
+        (P, reflected), _ = advance(line, d, target)
+        v = line[1]
+        return (P, scale_vector(F(1, 2), add(v, reflected))), dot(v, P)
+
+    for v in ((F(-1), F(2), F(0)), (F(-2), F(1), F(1))):
+        rho = dot(N, v)
+        w = sub(v, scale_vector(2*rho/norm2(N), N))
+        for k, es, ef in product(range(-2, 3), (-1, 1), (-1, 1)):
+            # Fix the starting momentum. e_s refers to the reference root.
+            r = es*rho
+            m = 2*k-es+ef
+            Z, a = power((X, v), k, r)
+            switched, b = power((X, w), -k, r)
+            output, end = project(Z, ef*r)
+            flipped, alt_end = project(switched, -ef*r)
+            shifted, _ = power(Z, -m, r)
+            optical_check(project(shifted, ef*r)[0] == flipped, "half-end exponent")
+            optical_check((flipped == output) == (m == 0), "active end in example")
+            if not m:
+                optical_check(output == (X, scale_vector(F(1, 2), add(v, w))), "unchanged cut")
+                optical_check(a+end-dot(v, X) == b+alt_end-dot(w, X) == 0,
+                      "inactive half action")
+
+
+
+def meridians():
+    # Both versions of (A.4), using unnormalized direction. The meridian
+    # scaling in q_j is independent of the point and of the direction.
+    for a, s, dx, dy in product((0, 2), range(-3, 4), (1, 3), (-2, 1, 4)):
+        A, B = F(25+a), F(9+a)
+        c = F(7)
+        v = (dx, dy)
+        C, S = F(1-s*s, 1+s*s), F(2*s, 1+s*s)
+        for center in (True, False):
+            if center:
+                X, Y = 5*C, 3*S
+                tangent = -5*S, 3*C
+                x = A+B-a-X*X-Y*Y
+                lam = (A*dy*dy+B*dx*dx-(dy*X-dx*Y)**2)/norm2(v)
+            else:
+                X, Y = a+(c-a)*s*s, 2*(c-a)*s
+                tangent = (s, 1)
+                x = c+(c-a)*s*s
+                lam = (c*dx*dx+dy*(dy*X-dx*Y))/norm2(v)
+            proportion = F(dot(v, tangent)**2, norm2(tangent)*norm2(v))
+            optical_check(lam == x-(x-a)*proportion, "meridian momentum level")
+            for j in (-2, 0, 3):
+                if center:
+                    q = discr((1/(A-j), 1/(B-j)), (X, Y), v)
+                    optical_check(q*(A-j)*(B-j) == norm2(v)*(lam-j),
+                          "central pairing")
+                else:
+                    # Y^2-4(c-j)(X-j) on (X,Y)+h v.
+                    hh = Y*dy-2*(c-j)*dx
+                    q = hh*hh-dy*dy*(Y*Y-4*(c-j)*(X-j))
+                    optical_check(q == 4*(c-j)*norm2(v)*(lam-j), "parabolic pairing")
+                for mu in (F(4), F(1, 4)):
+                    level2 = x-(x-a)*proportion/mu
+                    optical_check(mu*(level2-j) == (mu-1)*x+lam-mu*j,
+                          "different index at a cut")
+
+
+def residue_tests():
+    # T_C with C = diag(1,1,1/2,-1). A one-sided residue really can split.
+    D1 = (F(1), F(1), F(1, 5))
+    D2 = (F(1), F(1), F(1, 2))
+    optical_check(all(4/b-1/a == 3 for a, b in zip(D1, D2)), "scaled confocal pair")
+    for m, l, t in product(range(1, 6), range(-2, 3), range(-3, 4)):
+        # Rational parametrization of x^2+y^2+z^2/2=1.
+        u = F(2, 1+l*l+2*m*m)
+        X = (1-u, l*u, 2*m*u)
+        x, y, z = X
+        v = (z*t, z, -2*(x*t+y))
+        N = (x, y, z/2)
+        optical_check(dot(X, N) == 1 and dot(v, N) == 0, "on tangent bundle")
+        q1, q2 = discr(D1, X, v), discr(D2, X, v, 4)
+        optical_check(q2 and 10*q1 == z*z*q2, "one-sided square residue")
+    # A two-sided axial cycle would require both signs of each
+    # parameter. The determinant polynomial has opposite roots.
+    for u, v in product((F(1, 2), F(2)), repeat=2):
+        D = ((u, 0), (0, v))
+        E = ((u, 0), (0, -v))
+        optical_check(det(D)*det(E) < 0, "opposite axial determinant signs")
+        for i, j in product((-1, 1), repeat=2):
+            diff = tuple(sub(scale_vector(i, r), scale_vector(j, s)) for r, s in zip(D, E))
+            optical_check(det(diff) == 0 and any(any(row) for row in diff),
+                  "formal four-cycle edges")
+        optical_check(1+D[0][0] > 0 and D[1][1] > 0,
+              "one member has positive definite dual matrix")
+
+
+def flex_and_norms():
+    # Discriminant at the reflected ordinary flex. The grid exceeds the
+    # separate polynomial degrees 6, 3 in t, a. Integer identities.
+    for t, a in product(range(-3, 4), range(-2, 2)):
+        slope = 6*t*t-a
+        intercept = t**3-slope*t
+        optical_check(4*slope**3-27*intercept**2 == (3*t*t-a)**2*(21*t*t-4*a),
+              "reflected initial form")
+    # Multiplication by U t^2+V a on 1,t,t^2 modulo t^3-a t-b.
+    # The grid exceeds each separate degree. Specialize to U=21, V=-4.
+    for a, b, U, V in product(range(-1, 3), range(-1, 2),
+                              (0, 1, -3, 21), (0, 1, 2, -4)):
+        M = ((V*a, U*b, 0), (0, (U+V)*a, U*b), (U, 0, (U+V)*a))
+        optical_check(det(M) == U**3*b*b+V*(U+V)**2*a**3, "cubic norm")
+        if (U, V) == (21, -4):
+            optical_check(det(M) == 9261*b*b-1156*a**3, "odd cubic factors")
+    f, h = (17, -4, -4), (-4, -4, 17)
+    for k in (f, h):
+        optical_check(k[0]*k[2] != 0 and k[1]**2-4*k[0]*k[2] != 0,
+              "squarefree flex quadratic")
+    resultant = det((f+(0,), (0,)+f, h+(0,), (0,)+h))
+    optical_check(resultant != 0, "distinct quartic flex supports")
+    for x, y in product(range(-2, 3), repeat=2):
+        a = x*x+x*y+y*y
+        optical_check(21*x*x-4*a == 17*x*x-4*x*y-4*y*y and
+              21*y*y-4*a == 17*y*y-4*x*y-4*x*x, "ordered pair flex")
+        optical_check((x+y)**2-4*x*y == (x-y)**2, "quadratic trace norm")
+    # Fixed point of the two-root pencil dilation and two commuting flips.
+    for nx, ny, a, b in product((1, 2), (1, 3), (1, 4), (2, 5)):
+        lam = F(nx*nx+ny*ny)
+        mu = (lam+b*b)/(lam+a*a)
+        for s, t in product((-1, 1), repeat=2):
+            p, q = (nx, ny, s*a), (nx, ny, t*b)
+            optical_check(norm2(q) == mu*norm2(p) and mu != 1, "normal choices")
+            optical_check(q[2]**2 == mu*(p[2]**2+lam)-lam, "pencil change")
+            optical_check(mu*(-lam+lam)-lam == -lam, "fixed null direction")
+        for k in range(1, 13):
+            optical_check(mu**k != 1, "no short dilation cycle")
+
+
+def parity_models():
+    # Small exact permutation tests for the one-sheet filtration. Mod 2
+    # a functional constant on all pairs must vanish by a triangle.
+    for n in range(3, 8):
+        edges = list(combinations(range(n), 2))
+        perms = list(permutations(range(n)))
+        pairs = {tuple(sorted(p[:2])) for p in perms}
+        optical_check(pairs == set(edges), "pair transitivity")
+        optical_check(any(p[0] == 0 and p[1] == 2 and p[2] == 1 and
+                  all(p[k] == k for k in range(3, n)) for p in perms),
+              "odd stabilizer")
+        optical_check([c for c in (0, 1) if c ^ c ^ c == 0] == [0], "triangle")
+    # Test the sign commutator identity giving the transpose in the proof of (A.5):
+    # interchanging an i- and j-flip changes the bilinear sign by M_ij.
+    for bits in range(16):
+        def bil(x, y):
+            return sum(((bits >> (2*i+j)) & 1)*((x >> i) & 1)*((y >> j) & 1)
+                       for i in range(2) for j in range(2)) % 2
+        for x, y, i, j in product(range(4), range(4), range(2), range(2)):
+            a, b = x ^ (1 << i), y ^ (1 << j)
+            optical_check(bil(x, y) ^ bil(a, y) ^ bil(x, b) ^ bil(a, b)
+                  == ((bits >> (2*i+j)) & 1), "transpose sign")
+
+
 def main():
-    for test in (intervals,bounds,elasticity,systems,contractions,maxwell,
-                 rayleigh_and_area,metric_check,crystal):
+    systems_tests = (intervals, bounds, elasticity, systems, contractions,
+                     maxwell, rayleigh_and_area, metric_check, crystal,
+                     area_derivatives)
+    optics_tests = (elastic, pinched_metric, confocals, marked_flips,
+                    meridians, residue_tests, flex_and_norms, parity_models)
+    for test in systems_tests:
         test()
-    print("PASS: 9 groups. Finite algebra and numerical diagnostics only.")
+    total = optical_checks
+    for test in optics_tests:
+        start = optical_checks
+        test()
+        print("PASS", test.__name__, optical_checks-start)
+    check(optical_checks-total == 6598, "incomplete optical test suite")
+    print("PASS", len(systems_tests)+len(optics_tests), "groups, including",
+          optical_checks-total, "exact checks in the eight optical groups.")
 
 
-if __name__=="__main__":
+if __name__ == "__main__":
     main()
-

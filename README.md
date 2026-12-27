@@ -1,33 +1,37 @@
-Archive: https://doi.org/10.5281/zenodo.25679996 (Concept DOI: https://doi.org/10.5281/zenodo.25679995)
-
-# Mode-converting billiard trajectories and failure of two-term Weyl laws for multi-speed systems
+# Two-term Weyl laws for multi-speed systems, Lamé elasticity and Maxwell fields
 
 Peiwei Wu and Qian Peng · December 27, 2026
 
-Correspondence may be addressed to Peiwei Wu at z5682221@gmail.com.
+[Read the paper](main.pdf) · [LaTeX source](main.tex) · [Zenodo concept DOI](https://doi.org/10.5281/zenodo.25679995) · [Citation metadata](CITATION.cff)
 
-A ray can return after two flights on different characteristic sheets even when the periodic rays on each sheet have measure zero. The paper constructs smooth examples in which the ordered reflection amplitudes give a nonzero contribution to the wave trace. For the sharp count of positive angular frequencies, every proposed constant second coefficient then fails.
+Qian Peng is the corresponding author ([qianpeng@student.unimelb.edu.au](mailto:qianpeng@student.unimelb.edu.au)).
 
-## Reading the paper
+When pressure and shear waves can convert into one another, following each mode separately can miss entire families of closed rays. The paper compares two outcomes for the sharp count of positive angular frequencies.
 
-- **Theorems A and B** use one ball for each dimension at least three and each curvature tolerance. Sections 3–4 construct the metric and deform the wall. Sections 5–7 derive the trace bound, select the earliest interacting pair and compute the elastic conversion signs. The two elastic boundary conditions are clamped and traction-free.
-- **Theorem C** uses a separate three-dimensional uniaxial medium. Sections 9–10 remove the longitudinal modes and the duplicate spectral sign, construct optical metrics with equal radial lengths and compute the physical conversion amplitude. Both coefficients of the electromagnetic wall condition in (2) must be nonzero. The PEC reformulation has magnetoelectric coupling.
-- **Theorem D and Lemma 8.1** give sufficient conditions for a sharp two-term law. Section 2 treats every finite word under analytic strict convexity. Section 8 treats smooth second-order sheets with the stated crossing and periodicity exclusions. Its local spectral input is specified in Section 8.1.
+## Homogeneous Euclidean elasticity
 
-The examples leave open the general homogeneous Euclidean Lamé problem. The argument for smooth optical sheets does not cover conical biaxial singularities.
+**Theorem E** gives the two-term Weyl law in a bounded three-dimensional cavity whose smooth compact boundary has nonzero Gaussian curvature almost everywhere. The result applies to smooth walls with positive normal curvatures and to compact real-analytic walls of arbitrary shape, including nonconvex ones. It covers both clamped and traction-free boundaries at constant density and constant Lamé moduli of positive strain energy. The free coefficient includes the Rayleigh wave.
 
-## Files and reproduction
+Section 8 starts with a four-flight trajectory in the unit ball. Conversion occurs at every impact, but the return is confined to an isolated angular level. For a general wall, a density point of any positive-volume family would force a formal identity of oriented lines with positive action. Under the stated curvature condition one may choose the density point away from every curvature exception. Appendix A rules out that formal identity for every finite word. Section 8.4 then applies Fact 1.5 of [Capoferri, Friedlander, Levitin and Vassiliev](https://doi.org/10.1007/s12220-023-01269-y) directly.
 
-Read [the paper](main.pdf) or build it from [the self-contained source](main.tex). The bibliography and vector diagram are embedded in the TeX file. [Citation metadata](CITATION.cff) lists the authors and the preferred citation. [The companion script](verify.py) uses the Python standard library and requires no input files.
+The proof uses local results of two preprints on [ordinary reflection](https://doi.org/10.5281/zenodo.25514663) and [transmission](https://github.com/zxcipo753/snell-refraction-transmission-billiards-ivrii). Appendix A.1 identifies the inputs. Sections A.2–A.4 treat repeated quadratic contacts, the two residue conditions and the induction over mixed words. The smooth problem remains open here for general walls, including strictly convex bodies defined only by the absence of boundary segments when the curvature condition fails.
 
-Run these commands in this directory with Python 3.8 or later and a populated Tectonic cache.
+## Curved examples and other systems
+
+- **Theorems A and B** construct a smooth strictly convex Riemannian ball in each dimension at least three. A positive-volume family returns after two flights although each pure periodic set is null. Every proposed constant second coefficient fails. Sections 3–7 treat the metric, wall deformation, signed trace, finite systems and Lamé reflection.
+- **Theorem C** gives a uniaxial dielectric in three dimensions. Sections 10–11 isolate the positive physical Maxwell spectrum and compute the conversion amplitude when both coefficients of the wall condition (2) are nonzero.
+- **Theorem D** treats analytic characteristic geometry with strict convexity for every sheet. Section 2 proves nullity for all finite words. Lemma 9.1 gives a separate sufficient condition for smooth second-order systems with controlled crossings. Conical biaxial singularities lie outside its scope.
+
+## Reproduction
+
+Run the following in this directory with Python 3.8 or later and Tectonic. The [script](verify.py) needs only the Python standard library. The bibliography and vector figure are embedded in the source.
 
 ~~~sh
-python3 -I -B verify.py
-/opt/homebrew/bin/tectonic --only-cached main.tex
+python3 -I -B -W error verify.py
+/opt/homebrew/bin/tectonic -X compile main.tex
 ~~~
 
-The script reports nine groups and exits with status zero on success. The historical filename in its docstring refers to the proof now presented in the paper. Equation numbers are unchanged.
+The script reports 18 groups. The eight optical groups contain 6,598 exact checks. A separate group evaluates both unit-shear coefficient derivatives over the rationals on an interpolation grid.
 
 | Calculation | What it checks |
 | --- | --- |
@@ -40,5 +44,9 @@ The script reports nine groups and exits with status zero on success. The histor
 | Rayleigh branch | Rational brackets for seven parameter values and numerical comparisons with area formulas in dimensions three and five |
 | Radial inversion | Nested quadrature on truncated interval families |
 | Crystal inversion | Numerical first variation, paired angles, radial length compensation and samples of the inverse derivative difference |
+| Boundary coefficients | First derivatives of the two normalized three-dimensional expressions at zero, on 11 rational parameter values |
+| Elastic trajectories | Flux and conversion products, the four-flight action, angular derivative and the three-dimensional lower bound |
+| Quadratic contacts | Confocal advances, marked endpoint signs and actions, central and parabolic meridians |
+| Square classes | Residue examples, flex and norm polynomials, permutations and binary sign calculations |
 
-The last two groups and the area comparisons are numerical diagnostics. The general claims about all dimensions and parameters, null sets, boundary propagation and spectral limits are proved in the paper. The script is independent of those analytic arguments.
+Quadrature, radial inversion, the crystal perturbation and numerical area comparisons are diagnostics. The script does not establish the generic divisor arguments, induction over arbitrary word lengths, microlocal propagation or spectral limits.
