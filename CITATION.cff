@@ -1,0 +1,27 @@
+cff-version: "1.2.0"
+message: "Please cite the paper by Peiwei Wu and Qian Peng when using these results or the accompanying calculations."
+type: software
+title: "Mode-converting billiard trajectories and failure of two-term Weyl laws for multi-speed systems"
+authors:
+  - family-names: "Wu"
+    given-names: "Peiwei"
+    email: "z5682221@gmail.com"
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: "Peng"
+    given-names: "Qian"
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+date-released: "2026-12-27"
+repository-code: "https://github.com/zxcipo753/mode-converting-billiards-multispeed-weyl-laws"
+preferred-citation:
+  type: unpublished
+  title: "Mode-converting billiard trajectories and failure of two-term Weyl laws for multi-speed systems"
+  authors:
+    - family-names: "Wu"
+      given-names: "Peiwei"
+      email: "z5682221@gmail.com"
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+    - family-names: "Peng"
+      given-names: "Qian"
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+  year: 2026
+  month: 12

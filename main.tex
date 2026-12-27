@@ -1,0 +1,1571 @@
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[letterpaper,textwidth=6.35in,textheight=9.05in,centering,headheight=14pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage{tikz}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\definecolor{ink}{RGB}{29,69,101}
+\definecolor{rust}{RGB}{155,64,36}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdftitle={Mode-converting billiard trajectories and failure of two-term Weyl laws for multi-speed systems}]{hyperref}
+\usepackage{bookmark}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{lemma}{Lemma}[section]
+
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\Vol}{Vol}
+
+\makeatletter
+\def\ps@articlehead{%
+ \def\@evenhead{\small\thepage\hfil\textsc{Peiwei Wu and Qian Peng}\hfil\phantom{\thepage}}%
+ \def\@oddhead{\small\phantom{\thepage}\hfil\textit{Mode conversion and two-term Weyl laws}\hfil\thepage}%
+ \let\@evenfoot\@empty\let\@oddfoot\@empty}
+\renewcommand{\@maketitle}{%
+ \newpage\null\vspace{1.0em}
+ \begin{center}
+ {\LARGE\bfseries\begin{minipage}{0.96\linewidth}\centering
+    \@title\par\end{minipage}\par}
+ \vspace{1.25em}
+ {\large\lineskip .5em\begin{tabular}[t]{c}\@author\end{tabular}\par}
+ \vspace{.65em}{\large\@date\par}
+ \end{center}\vspace{.3em}}
+\makeatother
+\pagestyle{articlehead}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.3em}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=8000
+\title{Mode-converting billiard trajectories and failure of two-term Weyl laws for multi-speed systems}
+\author{Peiwei Wu\thanks{Corresponding author: z5682221@gmail.com.} \and Qian Peng}
+\date{December 27, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a system with several propagation speeds, the periodic rays on each characteristic sheet can have measure zero while the sharp Weyl count has no constant second coefficient.
+In every dimension \(d\ge3\) we construct a smooth, strictly convex Riemannian ball with this property for both clamped and free elasticity.
+One metric works for all constant Lamé parameters of positive strain energy and for every finite family of scalar speeds coupled by a constant boundary projection that mixes speeds.
+The construction prescribes complementary irrational angular advances on intervals of tangential momentum.
+A signed trace calculation detects the resulting two-flight returns even after a deformation of the wall.
+We also realize the obstruction in a three-dimensional uniaxial dielectric with a converting electromagnetic boundary condition.
+In the opposite direction, we prove that analytic strictly convex billiards have null periodic sets for every finite sequence of modes.
+For second-order systems we obtain a sufficient condition for the sharp two-term law that allows crossings with null flow saturation and null transverse boundary data.
+\end{abstract}
+
+\section{Introduction}
+
+A pressure wave in an elastic body can return to its initial state after travelling part of the way as a shear wave.
+What can one infer about the spectrum by following pressure waves and shear waves separately?
+Consider a rotationally symmetric table.
+At fixed tangential momentum the two flight maps act on the same circle by rotations.
+If their angles are \(\pi+\alpha\) and \(\pi-\alpha\), with \(\alpha/\pi\) irrational, neither rotation has a periodic point, yet their product fixes the circle pointwise.
+For this observation to affect the second Weyl term, the relation must persist on a set of positive phase volume, and the amplitudes of the returning waves must survive summation.
+
+Ivrii posed a spectral problem for commuting billiard maps with precisely this distinction between individual and joint periods \cite[Problem~8.3.28 and Example~8.3.29]{Ivr}.
+In his example the equator is totally geodesic, and a meridional rescaling by \(r_i\) makes the limiting circumference-to-radius ratio at a pole equal to \(2\pi/r_i\).
+A regular elastic body imposes a further constraint.
+Both angles have to come from a single smooth metric, evaluated at two different multiples of the same momentum.
+We construct such a metric before choosing the speeds.
+Its sectional curvatures can be arbitrarily close to one.
+
+\subsection{The counting problem}
+Let \(Y=\partial M\). We count positive angular frequencies with complex multiplicity,
+\(N(R)=\#\{0<\omega\le R\}\), taking the positive square root of the eigenvalue for a second-order problem. Write \(v_k=|B^k_1|\), \(\sigma_k=|S^k|\), and
+\[
+  \D(a,C)=\limsup_{R\to\infty} R^{1-d}
+       |N(R)-aR^d-CR^{d-1}|.
+\]
+For the phase volume coefficient \(a\), the sharp two-term law is the assertion that \(\D(a,C)=0\) for some real \(C\).
+A finite kernel has no effect on this assertion.
+
+At frequency one we use canonical measure \(dy\,d\eta\) on \(T^*Y\) and its suspension by flight time in the interior.
+A \emph{word} records the successive characteristic sheets of a broken ray.
+A pure word uses only one sheet.
+A periodic ray returns with its point, covector and initial sheet restored.
+In a nullity assertion we include every kinematically admissible word, even if a reflection coefficient vanishes.
+A regular trajectory has transverse impacts and avoids crossings and critical normal roots.
+
+\begin{mainthm}[Elasticity]\label{A}
+For each \(d\ge3\) and \(\varepsilon>0\) there is a smooth nontrapping Riemannian \(d\)-ball with nonconstant sectional curvature in
+\((1-\varepsilon,1+\varepsilon)\cap(0,\infty)\). Its wall has positive definite second fundamental form and no open umbilic patch. On this one ball take any constant Lamé parameters with
+\(\mu>0\) and \(d\lambda_L+2\mu>0\), and use Riemannian volume as the mass density.
+Both pure periodic sets have measure zero.
+A set of positive measure returns in two flights with nonzero conversion for both clamped and traction-free reflection.
+For either boundary condition,
+\begin{equation}\label{e1}
+\begin{aligned}
+ \D(a,C)&>0\qquad(C\in\R),\\
+ a&=\frac{v_d}{(2\pi)^d}\Vol_g(M)\big(n_P^d+(d-1)n_S^d\big),\\
+ (n_P,n_S)&=\big((\lambda_L+2\mu)^{-1/2},\mu^{-1/2}\big).
+\end{aligned}
+\end{equation}
+For \(d=3,\ \lambda_L=1/2,\ \mu=1/4\) one can ensure
+\(\D(a,C)\ge135/(1048576\pi)\) for every \(C\).
+\end{mainthm}
+
+The scalar strain coefficient is \(\lambda_L+2\mu/d\), so the physical range of the speed ratio \(\gamma=c_S/c_P=n_P/n_S\) is
+\(0<\gamma^2<d/[2(d-1)]\). Section~\ref{s7} extends the counterexample to \(0<\gamma<1\) for semibounded realizations. It also identifies the surface coefficient for analytic tables, including the Rayleigh wave for the free wall.
+
+\begin{mainthm}[Finite systems]\label{B}
+On the ball of Theorem~\ref{A}, let \(L=\operatorname{diag}(-c_i^2\Delta_g)+V\) on \(\mathbb C^m\), where \(m\) is arbitrary, \(c_i>0\) and \(V\) is a smooth Hermitian potential.
+Let \(W\subset\mathbb C^m\) be a fixed subspace and impose
+\[
+ u|_Y\in W,\qquad \Pi_W\operatorname{diag}(c_i^2)\partial_\nu u+Bu=0
+ \quad\text{on }Y,
+\]
+where \(\Pi_W\) is orthogonal projection, \(\nu\) is the outward normal and \(B\) is a smooth Hermitian endomorphism of \(W\).
+If \(W\) does not split over the distinct speed spaces, all pure periodic sets are null and \(\D(a,C)>0\) for every real \(C\), with
+\[
+ a=v_d(2\pi)^{-d}\Vol_g(M)\sum_{i=1}^m c_i^{-d}.
+\]
+\end{mainthm}
+
+The speeds may repeat, and the coupling may have several connected components.
+A constant spectral shift makes the operator nonnegative without changing the two orders in question.
+A direct sum of scalar Dirichlet or Robin problems on this ball satisfies the sharp law.
+
+\begin{mainthm}[Uniaxial optics]\label{C}
+There exists a smooth positive radially uniaxial dielectric on a Euclidean three-ball, with scalar permeability one, whose two optical metrics differ away from the center.
+Both are nontrapping and strictly convex at the wall, with positive sectional curvatures arbitrarily close to one.
+Impose the perfect electromagnetic conductor condition
+\begin{equation}\label{e2}
+ (cE+sH)_{\mathrm{tan}}=0,\qquad c^2+s^2=1,\quad c,s\in\R .
+\end{equation}
+One medium works for every constant choice with \(cs\ne0\).
+Both pure periodic sets are null, and a positive-measure family of two-flight rays converts between the two polarizations.
+For the positive physical Maxwell frequencies,
+\begin{equation}\label{e3}
+ \D(a,C)>0\quad(C\in\R),\qquad
+ a=\frac{\Vol_o(M)+\Vol_e(M)}{6\pi^2}.
+\end{equation}
+The conclusion persists for a smooth deformation with a strictly convex wall having no open umbilic patch in either optical metric or the Euclidean metric.
+\end{mainthm}
+
+Here \(E,H\) are the electric and magnetic fields.
+At a radial spherical wall the perfect electric and perfect magnetic conductor conditions (PEC and PMC) decouple the two polarizations.
+The PEC realization in Section~\ref{s10} involves a magnetoelectric constitutive block.
+
+\begin{mainthm}[Analytic characteristic geometry]\label{D}
+Consider a smooth regularly elliptic self-adjoint semibounded differential boundary problem of order \(2m>0\) on a compact manifold of dimension \(d\ge2\) with boundary in each component.
+Suppose the principal eigenvalues off zero are positive with constant multiplicities.
+Let their degree-one roots \(h_j\) be real analytic off zero, with strongly convex cospheres.
+Assume the wall is analytic and strictly convex for every \(h_j\) in the sense of Section~\ref{s2}.
+Every finite regular word has a null periodic set.
+The sharp two-term Weyl law holds for the frequencies \(\lambda^{1/(2m)}\).
+\end{mainthm}
+
+Trapping and conjugate points are allowed.
+For second-order problems Lemma~\ref{finite} gives a sufficient condition in terms of all finite words when smooth sheets cross.
+This applies to analytic uniaxial crystals under the conditions of Section~\ref{s9}, including both limiting cases of \eqref{e2}.
+Conical singularities of biaxial Fresnel sheets lie outside these hypotheses.
+
+\subsection{Related work and plan of proof}
+Vasil'ev's theorem for branching systems \cite{Vas} uses dynamical exclusions for the full family of rays.
+Novitskii and Safarov \cite[Corollary~4.6 and Theorem~4.8]{NS} studied quasianalytic billiards and constructed a smooth example with periodic rays of positive measure.
+For related single-speed phenomena see \cite{Convex,Clusters}.
+In Section~\ref{s2} the successive flight maps can have different domains.
+We compare their grazing displacements in a common symplectic coordinate and show that all the displacements have the same sign.
+This proves Theorem~\ref{D} in the separated case.
+Section~\ref{s8} treats crossings by controlling the spectral mass of trajectories that can hit the wall twice in a short interval.
+
+Angular criteria for systems on balls occur in \cite[Theorem~7.4.21 and Remark~7.4.24]{Ivr}.
+Sections~\ref{s3} and~\ref{s4} construct complementary angles and then deform the wall while retaining more than half the resonant frames.
+The deformation excludes new periodic families simultaneously for all finite lists of speeds.
+The examples address the failure of a constant second term.
+The general cluster problem in \cite[Problem~8.3.28]{Ivr} remains open here.
+
+Safarov \cite[Section~4 and Examples~6.1 and~6.3]{Saf} gave both a cancellation example and an oscillatory Dirichlet elasticity example on a round hemisphere, where pure periods already occupy positive volume.
+In our examples the obstruction comes entirely from converted waves.
+Section~\ref{s5} expresses it as an integral of ordered matrix traces.
+In Section~\ref{s6} we choose a return time for which closed channels cannot change the sign of a contributing trace.
+Section~\ref{s7} computes the conversion on the active shear line and relates the local elastic coefficients of \cite{CFLV} to the sharp counting problem.
+
+The Euclidean results in \cite[Theorems~A--D]{Elastic} concern balls, concentric shells, certain noncircular algebraic walls and a reduction for general tables.
+Related transmission problems are studied in \cite{Snell}.
+The homogeneous isotropic Maxwell and split elastic cases in \cite[Theorem~B(iii)--(iv)]{Quant} admit different reductions.
+Our elastic examples have a spatially varying metric and leave the general homogeneous Euclidean Lamé problem undecided.
+Sections~\ref{s9} and~\ref{s10} construct the two optical metrics subject to a common radial speed and compute the return amplitude on the positive Maxwell spectrum.
+
+\section{Periodic words in analytic billiards}\label{s2}
+
+\subsection{Flight maps and the grazing expansion}
+Let \(F_{j_1},\ldots,F_{j_m}\) be the maps for successive flights.
+If their composition fixes a set of positive measure, analyticity forces it to be the identity on a whole component of its domain.
+The difficulty is that a boundary point of this component may correspond to several grazing flights separated by regular ones.
+We first compute the displacement of a single grazing flight.
+
+Let \(h_j(x,\xi)>0\) be homogeneous of degree one, analytic off the zero section, with smooth unit cospheres of positive fiber curvature.
+Take an outward defining coordinate \(x_n\), so the interior has \(x_n<0\).
+Require \(X_{h_j}^2 x_n>0\) at every tangent ray.
+At unit frequency the admissible domain \(D_j\) in \(T^*Y\) is the interior of the projection of the unit coball onto \((y,\eta)\).
+Its boundary is smooth.
+For each tangential momentum there is exactly one inward root in the interior of \(D_j\).
+At a hit we preserve \(\eta\), and choose the inward root on the next sheet.
+Thus the flight map \(F_j\) sends \(z=(y,\eta)\) to the next impact and its tangential covector.
+Its domain is the open subset of \(D_j\) where the flight has a next hit and its range is the corresponding backward-hit subset.
+Tangency at arrival would put the preceding arc outside.
+The implicit function theorem and backward flight give an analytic diffeomorphism.
+Writing \(\theta=\eta\,dy\), we have \(dt_j=F_j^*\theta-\theta\) for the travel time \(t_j\).
+Indeed Euler's identity identifies time on the unit shell with the action \(\int\xi\,dx\), whose variation gives the endpoint terms.
+In particular \(F_j\) preserves \(d\theta\).
+
+At a tangent root \(\xi_n=u\), let \(r=1-\min_{\xi_n}h_j(y,0,\eta,\xi_n)\) near that root.
+The minimizer and \(r\) are analytic, \(dr\ne0\), and \(r>0\) is the admissible side.
+Write \(b=\partial_{\xi_n}^2h_j>0\) and \(k=X_{h_j}^2 x_n>0\) at the root.
+The initial normal velocity is \(-\sqrt{2br}+O(r)\).
+Taylor's formula for \(x_n(t)\) gives first return at \(2\sqrt{2br}/k+O(r)\).
+The tangential field at the root is \(-X_r\) with \(X_r=(r_\eta,-r_y)\).
+Thus
+\begin{equation}\label{e4}
+    F_j(z)=z-a_j\sqrt r\,X_r(z)+O(r),\quad a_j>0,\qquad
+    r(F_jz)=r(z)+O(r^{3/2}).
+\end{equation}
+For the second assertion the arriving normal velocity is \(+\sqrt{2br}+O(r)\), and the coefficient \(b\) changes by \(O(\sqrt r)\).
+In particular a whole flight extends by the identity to its grazing boundary.
+All expansions can use smooth extensions of the face coefficients.
+
+\subsection{The frontier of an identity component}
+
+For a nonempty word \(\beta=(j_1,\dots,j_m)\), form
+\(F_\beta=F_{j_m}\circ\cdots\circ F_{j_1}\) on its maximal open domain. At each step we impose admissibility only for the chosen flight. Positive fixed measure forces identity on an open connected component \(V\), by the analytic zero-set theorem in a countable atlas.
+
+The sum of its flight times has zero differential there by telescoping the endpoint variation.
+Thus the total time is a constant \(T>0\), which bounds every partial travel time even in the presence of trapping elsewhere.
+
+The closure of \(V\) is compact and its boundary in \(T^*Y\) is nonempty, since the fibers have positive dimension and the first projected coball is bounded.
+Every prefix extends continuously to that closure.
+Indeed each flight time is at most \(T\) in \(V\).
+At a limiting transverse departure a subsequential limit of the times is positive, gives a hit, and must be the unique first hit.
+An earlier transverse hit persists, and an earlier tangency from the inside is impossible.
+At a limiting tangent departure \eqref{e4} gives a unique zero-time extension.
+Induction proves the assertion, including where several consecutive times tend to zero.
+Every boundary point has a grazing step, since an entirely regular list would extend to a connected neighborhood in the domain.
+
+On a nonempty relatively open subset of the boundary the list of grazing steps is constant.
+Indeed remove the relative boundaries of the finitely many closed grazing sets.
+The regular prefix preceding the first grazing step straightens the first grazing condition to a smooth hypersurface.
+In a small box the admissible open half meets \(V\) and has no relative frontier of \(V\) inside it.
+Thus the whole half lies in \(V\), and the whole face patch belongs to its frontier.
+Passing along this face by \eqref{e4} and regular diffeomorphisms maps it to open pieces of the subsequent grazing faces by invariance of domain.
+
+Number just the grazing steps \(1,\ldots,k_0\).
+Between them are regular symplectic maps \(G_i\), possibly the identity.
+On the face patch smooth division gives
+\[
+ r_{i+1}\circ G_i=k_i r_i,\qquad k_i>0,\qquad
+ (G_i)_*X_{r_i}=k_i^{-1}X_{r_{i+1}}\quad\text{on the face}.
+\]
+Invertibility gives a nonzero factor and the admissible side fixes its sign.
+
+At the first grazing step take a transverse displacement \(O(t^2)\) of gap \(t^2\), \(t>0\).
+Put \(b_1=1,\ b_{i+1}=k_i b_i\) at the chosen limiting orbit.
+The gap just before step \(i\) is \(b_i t^2+O(t^3)\) by \eqref{e4} and division.
+The coefficient of \(tX_{r_i}\) decreases by \(a_i\sqrt{b_i}\) there, then is divided by \(k_i\).
+After the last grazing, multiplied by \(b_{k_0}\), it is
+\[
+                            -\sum_i a_i b_i^{3/2}<0 .
+\]
+The regular suffix cannot annihilate it, whereas identity requires a final displacement \(O(t^2)\).
+This contradiction proves nullity.
+The argument works sheet by sheet even when two analytic Hamiltonians agree on a lower-dimensional set, provided words are interpreted using those smooth sheets.
+
+\subsection{Interior periods and finite-time accumulation}
+
+One must also exclude periods never meeting the wall.
+On an analytic interior transversal to the unit-shell flow, a closed orbit gives a local analytic return branch by transversality, with time near its given positive period.
+These charts can be taken countably by covering the space of returning state-time pairs, thickening the sections by flow boxes.
+Positive volume would give positive section measure in one chart and hence an identity branch.
+The endpoint formula for the interior canonical form on that section makes the return time a constant \(T_0\).
+Thickening gives identity at \(T_0\) on an open set.
+
+Continue this identity to the connected component of the open domain of interior trajectories staying off the wall all the way through \(T_0\).
+That component is relatively closed in the interior unit shell.
+A limiting path stays in the closed table, its endpoints agree in the interior, and an intermediate contact would have to be a tangency, impossible by strict convexity.
+Continuous dependence up to the wall here can be seen by extending the vector field a little across it.
+This open and closed component would be the entire shell over a connected base component, since the fibers are connected.
+There are interior points exiting transversely in time less than \(T_0\) near its nonempty wall.
+This is a contradiction.
+
+For separated eigenvalues the projected coballs are strictly nested with uniform gaps by compactness and homogeneity.
+The critical set for any next root is a hypersurface, and pulling back by countably many regular prefixes costs zero measure.
+
+An infinite sequence of switches contains infinitely many steps from a smaller to a larger coball.
+Such launches are uniformly transverse, with time bounded below by the collar equation.
+A pure tail cannot accumulate even pointwise.
+If its short times \(t_i\) were summable then \eqref{e4} would give successive positive gaps in ratio \(1+O(t_i)\), whose product cannot go to zero.
+The same holds backwards.
+For a periodic orbit with a hit, suspension of the null section sets suffices, using bounded pieces of the offset variable and taking their countable union.
+The no-hit case was handled above.
+This gives the two exclusions needed for Vasil'ev's theorem~\cite[Theorems~1.2 and~6.1]{Vas}, namely null sets of absolutely periodic trajectories and of dead ends.
+This proves Theorem~\ref{D} in the separated case, with leading coefficient given by phase volume divided by \((2\pi)^d\) counting ranks, and second coefficient the local half-line coefficient of that theorem.
+Strict and non-strict counts are equivalent by squeezing at \(R\pm R^{-1}\).
+
+\section{A common metric for all scalar speeds}\label{s3}
+
+\subsection{Recovering the metric from angular advance}\label{s3.1}
+
+Let \(g=A(s)^2ds^2+s^2d\Omega_{d-1}^2,\ 0\le s\le1\), with \(A=1+s^2B(s^2)>0\) smooth.
+In Cartesian coordinates the extra term over the Euclidean metric is \((A^2-1)s^{-2}(x\cdot dx)^2\).
+With arclength \(r=\int_0^s A\), \(s'(r)=1/A>0\).
+Reflection in any radial two-plane is an isometry.
+Conservation of the plane and of angular momentum gives for a unit-speed geodesic of impact parameter \(l\in(0,1)\)
+\begin{equation}\label{e5}
+ A^2\dot s^2+l^2/s^2=1,\quad \dot\phi=l/s^2,\qquad
+ \Theta(l)=2l\int_l^1\frac{A(s)\,ds}{s\sqrt{s^2-l^2}},\quad
+ \tau(l)=2\int_l^1\frac{sA(s)\,ds}{\sqrt{s^2-l^2}}.
+\end{equation}
+There is one inner turn and finite exit, also for diameters.
+The radial action \(\tau-l\Theta=2\int_l^1 A(s)\sqrt{1-l^2/s^2}\,ds\) has derivative \(-\Theta\), so \(\tau'=l\Theta'\).
+A slowness \(n\) uses angle \(\Theta(p/n)\) and time \(n\tau(p/n)\) at tangential momentum \(p=|\eta|\).
+The preserved angular momentum is the bivector \(x\wedge\xi\), including at conversions.
+For \(p>0\) it fixes the oriented plane.
+The criterion for a return with counts \(m_i\) is exactly
+\begin{equation}\label{e6}
+                  \sum_i m_i\Theta(p/n_i)\in 2\pi\mathbb Z,
+             \qquad 0<p<\min_{m_i>0} n_i .
+\end{equation}
+Section volume is \(\sigma_{d-1}\sigma_{d-2}p^{d-2}dp\) times probability Haar measure on oriented orthonormal two-frames.
+
+Take \(K=1-h^2,\ A_0=(1-Ks^2)^{-1/2}\).
+In \eqref{e5}, substituting \(v=\sqrt{(s^2-l^2)/(1-Ks^2)}\) gives integrands \(2l/(l^2+v^2),2/(1+Kv^2)\).
+Consequently
+\begin{equation}\label{e7}
+ \Theta_0=\pi-E_h,\quad E_h(l)=2\arctan(hl/\sqrt{1-l^2}),\qquad
+ \tau_0(l)=2K^{-1/2}\arctan(\sqrt K\sqrt{1-l^2}/h).
+\end{equation}
+To add \(lF(l^2)\) to \(\Theta_0\), with \(F\) smooth and supported in \(x\le b^2<1\) on the positive half-line, take
+\begin{equation}\label{e8}
+ D(y)=-\pi^{-1}\int_0^\infty F'(y+z)\frac{dz}{\sqrt z},
+ \qquad A=A_0+s^2D(s^2).
+\end{equation}
+In fact the added angle divided by \(l\) is \(\int_{l^2}^\infty D(y)(y-l^2)^{-1/2}dy=F(l^2)\).
+Exchange the integrals using the beta integral \(\int_u^x[(y-u)(x-y)]^{-1/2}dy=\pi\), also valid as a bound with \(|F'|\).
+The shifted expression gives \(\|D^{(i)}\|_\infty\le2b\|F^{(i+1)}\|_\infty/\pi\).
+These correction formulas apply with a different outer radius as long as the support lies inside it.
+
+The two curvature operator blocks in any dimension are
+\begin{equation}\label{e9}
+        K_r=A'/(sA^3),\qquad K_t=(1-A^{-2})/s^2 .
+\end{equation}
+Indeed the arclength formulas are \(-s''/s\) and \((1-(s')^2)/s^2\), with zero cross block.
+Thus \(D,D'=O(h)\) give uniform pinching at \(1+O(h)\), even at zero.
+Outside the support curvature is \(K\) and the wall curvature is \(h\).
+The metric cannot have constant curvature if the angle has a plateau, by \eqref{e9}.
+As \(h\downarrow0\) there is a smooth limit on the round hemisphere in normalized arclength.
+The collar is given by the sine warping with an additive arclength shift from \eqref{e8} and \(\arcsin\sqrt K=\pi/2-\arcsin h\).
+This avoids the apparent coordinate singularity at \(s=1\).
+
+\subsection{Complementary plateaux for every speed ratio}\label{s3.2}
+
+For slownesses \(n_i<n_k\) we want \(\Theta(p/n_i)+\Theta(p/n_k)=2\pi\) on a band of momenta, as in Figure~\ref{rot}.
+The smaller argument must be \(n_i/n_k\) times the larger one.
+We therefore choose two families of pairs of intervals.
+The first covers ratios down to zero.
+In the second, both intervals approach the same point, allowing the speeds to be arbitrarily close.
+
+Prescribe \(\Theta=\pi+d_h\).
+Each row of the following construction gives open intervals \(L,U\) with \(d_h\) equal to \(-h e^{-m}\) on \(L\) and \(+h e^{-m}\) on \(U\).
+Include endpoints by continuity.
+For \(j\ge1\) put
+\begin{equation}\label{e10}
+\begin{aligned}
+ r_j&=2^{-j}/64,\quad B_j=(15/32)2^{1-j},\quad A_j=B_{j+1}(1+r_j),\\
+ C_j&=1/2+3r_j,\quad D_j=1/2+4r_j,\\
+ L_j&=(A_j,B_j),\quad U_j=(C_j,D_j),\quad m=j^2 .
+\end{aligned}
+\end{equation}
+For the second family put \(q=11/16,\ u_j=2^{1-j}/512\), and take
+\begin{equation}\label{e11}
+ L'_j=(q-79u_j,q-61u_j),\quad U'_j=(q-59u_j,q-41u_j),
+ \quad m=j^2+1 .
+\end{equation}
+
+The integers \(m\) in the two lists are all different.
+The second list begins at \(273/512>D_1=272/512\).
+The gap from the end of \(U'_j\) to the start of \(L'_{j+1}\) has length \(3u_j/2\).
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
+\foreach \x/\ang/\name/\col in {0/207/{\pi+\alpha}/ink,4.45/153/{\pi-\alpha}/rust}{
+\begin{scope}[shift={(\x,0)}]
+\draw[black!35] (0,0) circle (1.22);
+\draw[black!35,dashed] (-1.22,0)--(1.22,0);
+\draw[\col,very thick,->] (0:1.22) arc (0:\ang:1.22);
+\draw[\col] (0,0)--(\ang:1.22);
+\fill (1.22,0) circle (1.8pt) node[right] {\(z\)};
+\node[\col] at (0,0.52) {\(\name\)};
+\end{scope}}
+\begin{scope}[shift={(8.9,0)}]
+\draw[ink,very thick,->] (0:1.22) arc (0:207:1.22);
+\draw[rust,very thick,->] (207:1.22) arc (207:360:1.22);
+\fill (1.22,0) circle (1.8pt) node[right] {\(z\)};
+\fill (207:1.22) circle (1.8pt) node[left] {\(z'\)};
+\node at (0,0) {\(2\pi\)};
+\end{scope}
+\end{tikzpicture}
+\caption{Flight maps on the circle of boundary states at fixed momentum and oriented plane. The angular defect is exaggerated. The first flight takes \(z\) to \(z'\), and the second returns \(z'\) to \(z\). The arcs represent angular advances on the section.}
+\label{rot}
+\end{figure}
+
+Use \(W(t)=e^{-1/t}/(e^{-1/t}+e^{-1/(1-t)})\) on \(0<t<1\), extended by 0 and 1.
+On a gap \((a,b)\) interpolate the endpoint data by \(W((l-a)/(b-a))\).
+Set zero defect at \(0,1/2,q\).
+This includes interpolation on \((B_1,1/2)\) and from \(D_1\) to the second family.
+On \((q,3/4)\) interpolate from zero to the \emph{function} \(-E_h(l)\), keeping that function to the right.
+Take \(F(x)=(d_h(\sqrt{x})+E_h(\sqrt{x}))/\sqrt{x}\) in \eqref{e8}.
+All derivatives of the switches relative to the adjoining data are flat at the ends.
+The shrinking widths in \eqref{e10} are \(B_{j+1}r_j\) and \(r_j\).
+Any fixed derivative on a shrinking gap is \(O_k(h e^{-j^2}2^{2kj})\), also sufficient in \eqref{e11}.
+
+The same flatness absorbs every fixed power lost by division and differentiation at zero.
+The other summand \(E_h(\sqrt x)/\sqrt x\) is regular there by oddness.
+Thus \(F\) is smooth with each fixed norm \(O(h)\).
+
+For every \(0<\gamma<1\) at least one
+\begin{equation}\label{e12}
+                     J=U\cap\gamma^{-1}L
+\end{equation}
+is an open interval of positive length.
+For \eqref{e10} the ratio intervals are \((A_j/D_j,B_j/C_j)\), overlapping because \(D_j-(1+r_j)C_{j+1}=r_j(2-3r_j/2)>0\), with top endpoint \(60/67\) and lower limit 0.
+For \eqref{e11} they are
+\[
+       \left(1-\frac{38u_j}{q-41u_j},\ 1-\frac{2u_j}{q-59u_j}\right).
+\]
+The first lower endpoint \(273/311\) is below \(60/67\).
+The next lower endpoint is strictly below the current upper endpoint since \(19/(q-41u_j/2)>2/(q-59u_j)\).
+Both endpoints increase to one.
+Only finitely many rows work for a fixed ratio.
+
+\subsection{Classification of returns of positive measure}\label{s3.3}
+
+Choose \(h=\pi 2^{-N}\) with \(N\ge100\).
+Partition momenta in \eqref{e6} by all endpoints and accumulation points on all used sheets.
+These exceptional values are countable.
+
+On the remaining open intervals the left side is real analytic.
+A constant level of positive measure requires an analytic identity there.
+
+If one or more arguments are in switch gaps, take the first right endpoint \(P\) of the current analytic pieces in the variable \(p\).
+If an exterior expression reaches \(l=1\) there, its derivative goes to \(-\infty\) with positive multiplicity, and all other derivatives are bounded or diverge with that same sign.
+Otherwise ignore plateau ends by analytically continuing their constant values, and take the first right endpoint of a switch or of an exterior expression.
+This continuation is an assertion about the chosen analytic formulas.
+
+At a simultaneous switch ending, subtract each analytic right-hand datum.
+The difference between the original sum and the resulting analytic sum is flat there.
+The analytic remainder of the identity must vanish identically near \(P\).
+Each nonzero flat difference has the form
+\[
+             (c+o(1))\exp[-n_i(b-a)/(P-p)],\qquad c\ne0,
+\]
+where \(P=n_i b\).
+This follows directly from \(1-W\), including for the exterior interpolation.
+The slowest exponential cannot cancel because the width ratios \((b-a)/b\) are distinct.
+In the order of the two gap sequences of \eqref{e10}, the two connecting gaps, the two sequences of \eqref{e11} and the exterior switch, \(b/a-1\) takes the values
+\begin{equation}\label{e13}
+ r_j,\quad (2^{j+5}+2)^{-1},\quad 1/15,\quad 1/272,\quad
+ \frac{2}{352\cdot2^{j-1}-61},\quad
+ \frac{3}{704\cdot2^{j-1}-82},\quad 1/11.
+\end{equation}
+The first four and last are distinct reciprocals of integers.
+The denominator of the fifth is odd and the sixth cannot equal the fifth by parity.
+For the sixth, if the denominator is divisible by 3, dividing by 3 gives an integer congruent to \(2\bmod 4\).
+To equal \(2^{k+5}+2\) would require \(704\cdot2^{j-1}-88=3\cdot2^{k+5}\), impossible modulo 32.
+It cannot give \(11,15,272\) or a power of two of the required size.
+The same gap ending at the same \(P\) would have the same speed, already grouped in \eqref{e6}.
+This rules out an identity on a transition interval.
+If the only nonconstant pieces are exterior ones, the sum is strictly decreasing.
+
+\paragraph{Balance on the plateaux.}
+Let \(m_\nu^+\) and \(m_\nu^-\) count visits to the upper and lower intervals with exponent \(\nu\), and let \(M\) be the word length.
+Dividing \eqref{e6} by \(\pi\) gives
+\[
+ M+2^{-N}\sum_\nu(m_\nu^+-m_\nu^-)e^{-\nu}\in2\mathbb Z .
+\] Transcendence of \(e\) gives rational linear independence of 1 and the finitely many \(2^{-N}e^{-m}\) involved, by clearing powers. Hence for \emph{each row separately} the total counts on its two sides must be equal. Conversely these balances suffice, since the total number of flights is then even. In particular every pure mode has a null periodic set. Outside a null set every returning word can be partitioned as a multiset of complementary pairs. Every participating \(p/n_i\) is at most \(q\). For a pair with slownesses \(n_i<n_k\), the allowed momenta are \(n_iJ\) with \(\gamma=n_i/n_k\). Its time
+\begin{equation}\label{e14}
+             T=n_i\tau(p/n_i)+n_k\tau(p/n_k)
+\end{equation}
+is constant on that band by \eqref{e5}.
+
+\paragraph{Shortest time and symbolic primitivity.} For two speeds the counts must be \(m_P=m_S=r\), in any order, with duration \(rT\) on a given band. The cyclic word \(PPSS\) is primitive and closes. It is not a repetition of \(PS\), and no proper prefix of that linear ordering has equal counts. For fixed speeds there are finitely many bands and
+\begin{equation}\label{e15}
+       \frac{24\pi}{25}(n_i+n_k)\le T\le
+       \frac{26\pi}{25}(n_i+n_k).
+\end{equation}
+Thus at any selected two-flight band time in a two-speed problem only \(PS,SP\) can return on positive volume.
+For a longer list of speeds, we use the least time over all interacting pairs.
+Section~\ref{s6} explains why the relevant comparison involves consecutive letters, even though the complementary pairs furnished by \eqref{e6} need not be consecutive.
+
+\subsection{Uniform curvature and flight-time bounds}\label{s3.4}
+
+We record explicit estimates because the comparison of return times in Section~\ref{s6} must also hold for widely separated speeds.
+For \(f(t)=e^{-1/t}\) on \((0,1)\), maximizing powers times the exponential gives \(|f'|\le4,|f''|\le310\).
+The switch denominator is \(\ge e^{-2}>1/8\), giving \(|W'|\le96, |W''|<2^{15}\) by twice differentiating the product with the denominator.
+On the shrinking gaps in \eqref{e10} and adjoining plateaux, \(G=d_h/h\) satisfies
+\[
+ |G|\le2^{-j^2},\quad |G'|\le2^{15+2j-j^2},\quad
+ |G''|\le2^{31+4j-j^2},\quad l\ge2^{-j-2}.
+\]
+Use the width lower bound \(2^{-2j-8}\).
+These same estimates hold on \eqref{e11}, since the widths there exceed that bound.
+The second \(x\)-derivative of \(G(l)/l\) at \(x=l^2\) is
+\[
+ G''/(4l^3)-3G'/(4l^4)+3G/(4l^5).
+\]
+Use \(7j-j^2\le12\). The remaining gaps have \(l\ge15/32\) and length at least \(1/512\). The background quotient is
+\[
+ E_h(\sqrt x)/(h\sqrt x)=2\int_0^1
+       \frac{\sqrt{1-x}}{1-(1-h^2t^2)x}\,dt .
+\]
+On \(x\le9/16\) orders 0 through 2 are bounded by \(8,32,256\) by differentiation.
+For the last switch \(F/h\) is the product of this quotient and \(1-W\).
+These estimates and the product rule give \(\max_{k\le2}\|F^{(k)}\|_\infty\le2^{56}h\).
+Thus \(|D|,|D'|<\Delta=2^{-42}\) at \(N\ge100\).
+The radial curvature error from 1 is bounded by \(4\Delta/(1-\Delta)^3+4\Delta+h^2<2^{-36}\), using \(A=A_0+s^2D\) in \eqref{e9}, and the angular error by \(2\Delta/(1-\Delta)^3+h^2\).
+The time correction in \eqref{e5} is at most \(2\Delta\), and \(|\tau_0-\pi|\le16h\) for \(l\le q\) by \eqref{e7}.
+This proves \eqref{e15}.
+Larger \(N\) give arbitrary pinching.
+The bounds persist as \(h\) decreases continuously to zero, with irrationality only required at the selected value.
+
+\section{A wall deformation uniform in the speeds}\label{s4}
+
+We shall move the wall on a dense open subset of small area.
+Keeping the wall fixed elsewhere preserves many of the two-flight returns.
+To rule out new periodic families one must make a single choice of the wall for a continuum of materials.
+
+\begin{lemma}[Simultaneous deformation]\label{wall}
+Let \(d\ge3\).
+Allow the Hamiltonians of a word to depend smoothly on a finite-dimensional parameter \(\alpha\).
+Assume the unit energy balls are concentric dilates on each fiber, or are nested and the incoming and outgoing roots used at the same wall point have a strictly positive outward normal momentum drop.
+In the nested case the fixed-\(\eta\) normal intervals are nested, hence the upper endpoint of one strictly exceeds the lower endpoint of the other whenever both are transverse.
+
+Let \(U\subset Y\) be open.
+A single arbitrarily small outward smooth normal graph, flat on \(E=Y\setminus U\), can be chosen so that for each parameter the regular periodic states visiting \(U\) are null, for countably many words and smooth parameter families whose finite dimensions need have no common bound.
+We can require a nonumbilic point in each open subset of \(U\), simultaneously for finitely many fixed ambient metrics when \(\dim Y\ge2\).
+
+\end{lemma}
+\begin{proof}
+
+Use a countable basis of nested coordinate balls in \(U\), the smaller balls still forming a basis.
+For each pair and every degree \(k\ge1\), include a block of all monomials through degree \(k\) in bounded coordinates times a bump supported on the larger ball and equal to one on the smaller.
+Give their coefficients independent bounded continuous densities on intervals.
+Add a fixed positive multiple of each bump dominating the random part, and multiply each block by a positive constant giving summable bounds in all derivative norms (bound the first \(j\) orders of block \(j\) and any prescribed finite orders by appropriate multiples of \(2^{-j}\)).
+This yields smooth graphs flat on \(E\), continuous in the compact product of parameter boxes in the smooth topology.
+
+Full two-jet variation at a dense list of centers excludes umbilicity there almost surely.
+At fixed value and gradient the second fundamental form depends affinely on the Hessian with nonzero normal multiplier.
+
+Pull back section coordinates by the graph labels.
+For a regular word denote its map and travel time by \(F,T\), its input by \(z\), and write \(w V\) for the variation of the graph embedding at fixed label.
+If a dot is the wall variation, first variation gives
+\[
+ d_zT=F^*\theta-\theta,\qquad \dot T=\theta_F(\dot F)+Q_w,
+\quad Q_w=\sum_i\left[
+    \xi_i^{\rm end}(wV)(y_{i+1})-\xi_i^{\rm start}(wV)(y_i)\right].
+\]
+The momenta are paired at their own endpoints. The final label varies freely. Mixed differentiation gives
+\begin{equation}\label{e16}
+                  d_z Q_w(\delta z)=d\theta(\dot F,D_zF\,\delta z).
+\end{equation}
+At a density point of a positive-measure piece of the fixed set with a fixed equality pattern of labels, \emph{all} jets of \(F-z\) vanish, and repeated equal labels have identical jets, including the first and last.
+Indeed a first nonzero Taylor polynomial would exclude a cone of positive density.
+
+Choose a block isolating one visited site in \(U\).
+At this point the jet of \(Q_w\) is the jet of \(w(y_i(z))\) times a smooth factor with nonzero constant term, the sum of the normal drops paired with \(V\).
+Every visit adds with the same sign.
+The map \(z\mapsto y_i\) has full base rank, being projection after a regular section diffeomorphism.
+
+Choose \(w\) with derivatives below order \(k\) zero there and arbitrary homogeneous \(k\)-jet.
+Its pullback on \(k\)-jets is injective by that rank.
+Equation \eqref{e16} and invertibility of \(D_zF\) imply \(\dot F\) vanishes through order \(k-2\), and the rank in this block of the equations \(J_z^{k-1}(F-z)=0\) is at least \(\binom{d+k-2}{k}\).
+This uses the injective differentiation of homogeneous polynomials of degree \(k\).
+Choose \(k\) so the rank \(r\) exceeds \(\dim\alpha\), possible for \(d\ge3\).
+
+Condition on the other blocks.
+With \(M_0\) coefficients in this block, \(2d-2\) input coordinates and \(\dim\alpha\) other parameters, the zero set near any point where this rank bound holds lies in a submanifold of codimension \(r\) by the implicit function theorem.
+The dimension of that submanifold is at most \(M_0+2d-2+\dim\alpha-r<M_0+2d-2\).
+Its projection to the block and input coordinates is therefore null.
+Countable charts and compact exhaustions with minors bounded away from zero suffice.
+The projections are measurable also with the other blocks present by compact exhaustion in the product boxes, finite parameter charts and regularity domain.
+Conditional Fubini gives, almost surely, a null set of inputs containing these points simultaneously for every parameter.
+Intersect over blocks, words and families.
+A positive slice at even one parameter would have density points of the specified kind, a contradiction. \end{proof}
+
+\subsection{Surviving two-flight families}
+
+Choose a dense open \(U\subset Y\) of area less than \(|Y|/4\).
+Extend the arclength collar by less than \(\arcsin(h)/\sqrt K\), so that \(s'>0\) throughout.
+Apply Lemma~\ref{wall} to \(c_i|\xi|_g\), taking the list of speeds as the parameter for each list length.
+Make the displacement small in \(C^2\) relative to the wall convexity margin.
+The extended radial ball is nontrapping, so the perturbed table inside it is nontrapping as well.
+A leg joining two points of the original sphere stays strictly inside that sphere between impacts, since \(r''=(s'/s)(1-\dot r^2)\) along a unit nonradial geodesic, and diameters are direct.
+Hence all remaining positive-measure returns follow trajectories of the original ball.
+
+Every original two-flight return whose two contacts are in \(E\) persists.
+At each \(p\) the two contact marginals are uniform by rotations, so the surviving frame fraction is at least \(1-2|U|/|Y|>1/2\).
+This is the union bound for the two events that a contact lies in \(U\).
+All wall jets are unchanged on these histories, as are canonical volume, linearized paths and principal transport.
+The fixed set can now have empty interior.
+Pinching and the analytic ambient collar persist, while the moved wall need only be smooth.
+
+\section{A lower bound from the positive-time trace}\label{s5}
+
+The return map determines where a term in the wave trace can survive.
+Its coefficient still depends on the order of the reflections, the transport of polarization and the Maslov phase.
+We compute these factors before estimating the sharp remainder.
+
+\subsection{The trace on a regular family}
+Let \(H=\sqrt L\) for a nonnegative elliptic problem.
+Fix a nonzero \(f\in C_c^\infty((1,2))\), \(f\ge0\).
+We use a semiclassical parameter \(\hbar\) independent of the geometric parameter \(h\).
+On regular branches let \(M_\beta\) be the ordered product of projected propagation and flux-normalized reflection maps, with the scalar geometric phase included.
+Suppose almost every initial state has a finite regular tree of histories through \(T>0\), only finitely many histories have fixed sets of positive volume, and almost every returning state meets the wall.
+We use the following identity for the operators considered below.
+\begin{equation}\label{e17}
+ \lim_{\hbar\downarrow0}\hbar^d\operatorname{Tr}
+   (e^{-iTH} f(\hbar H))
+ =\frac{\int_0^\infty v^{d-1}f(v)\,dv}{(2\pi)^d}
+   \sum_\beta\int_{\operatorname{Fix}_T\beta}
+            \operatorname{tr}M_\beta\,dt\,dy\,d\eta .
+\end{equation}
+Here \(\operatorname{Fix}_T\beta\) consists of the unit-frequency initial states fixed at time \(T\) along the history \(\beta\).
+The initial offset \(t\) ranges over the starting leg.
+The normalization follows by taking normal momentum to frequency at an interior transversal.
+The reciprocal normal speed there cancels the Jacobian for flight time, and the \(d-1\) tangential covariables scale by \(v\).
+The suspension can start at the wall by taking the transverse limit.
+
+For the construction of the propagator compare Safarov~\cite[Lemma~4.1, (4.8)--(4.11) and Proposition~4.2]{Saf} for systems and Jakobson, Safarov and Strohmaier~\cite[Theorems~5.1 and~6.2]{JSS} for scalar splitting graphs.
+We only need local propagation on compact sets of regular histories.
+
+On an interior phase annulus separate the eigenprojections, solving off-diagonal symbol equations by division by the distinct eigenvalue gaps.
+The eikonal equations use the positive degree-one Hamiltonians.
+
+At each transverse hit restrict the phase to the wall spacetime, and extend it at the same time frequency and tangential covector to each outgoing root.
+For the elliptic normal roots use the decreasing space.
+The boundary matrix on outgoing and decreasing data is invertible on the charts used.
+This same matrix solves every successive inhomogeneous symbol equation.
+The decreasing term has no independent interior graph.
+Transport in each bulk block is the projected first transport equation.
+Changing nondegenerate phase charts at caustics, Borel summing the amplitudes and correcting smooth errors by the wave estimate gives a finite sum of order-zero canonical graph operators microlocally.
+One may solve the second-order equation with initial velocity \(-iH\) times the displacement, using interior square-root calculus.
+
+For repeated constant ranks the outgoing columns are bases of the full blocks.
+A cluster of complex roots is treated by its stable normal ODE subspace, smooth by a contour separating it from the other roots.
+Equivalently the boundary layer profiles solve the frozen ODE at successive orders in the scaled normal variable, with polynomial times exponentially decaying right sides.
+These are local constructions.
+They do not continue a parametrix through a grazing point.
+
+For the regular examples in Sections~\ref{s6}--\ref{s7} the tree is finite almost everywhere by the time and threshold argument of Section~\ref{s2}, which did not require analyticity.
+The corresponding assertion for Section~\ref{s10} is checked there.
+An infinite finitely branching tree through time \(T\) would contain an infinite path of bounded time.
+Endpoints exactly at the wall at \(T\) are null by varying the initial offset.
+The finite regular tree is stable on a neighborhood.
+One can cut off simultaneously on all starting sheets on the annulus, since radial scaling converts the exceptions into ordinary null sets.
+
+Write \(F=f(\hbar H), U=e^{-iTH}\).
+Inserting a properly supported interior cutoff \(B\) on such a compact exhaustion costs at most
+\[
+   (\hbar^d\operatorname{Tr}F)^{1/2}
+   (\hbar^d\operatorname{Tr}((I-B)^*(I-B)F))^{1/2}
+\]
+in the normalized trace by Cauchy–Schwarz.
+Expand the second square.
+The global leading Weyl law and interior functional calculus give the phase integrals with rank weights and scalar factors 1 and \(|1-b|^2\), where \(b\) is the cutoff symbol.
+The cost tends to zero as the compacts exhaust.
+This disposes of both boundary-localized states and large trees outside the chosen charts at this normalization.
+
+For one graph the differential is identity at almost every fixed point by the density theorem.
+There the graph admits a mixed generating phase \(S(x,\xi)-y\cdot\xi\) with identity mixed Jacobian at the fixed point.
+The diagonal critical equations are position and momentum return.
+The phase on that set is zero by degree-one homogeneity and phase matching, equivalently \(\int(\xi\dot x-H_{\rm prin})dt=0\).
+The normalized integral on the critical set gives precisely the principal matrix trace.
+
+On its complement integrate by parts on compact nonstationary pieces and use the bounded amplitude on the remaining set of arbitrarily small volume.
+More precisely one uses smooth cutoffs increasing to one on the nonstationary set, then dominated convergence for the volume of the residual complement.
+Fixed points where mixed charts fail form a null set.
+Cut them off at arbitrarily small input volume on the compact graph, using local graph \(L^2\) boundedness, a second compact frequency cutoff and the same Hilbert–Schmidt estimate.
+Off the fixed set any phase chart gives a nonstationary trace.
+This proves \eqref{e17} without a clean-intersection assumption.
+Different final and initial speeds cannot fix the same interior covector off crossings.
+
+\subsection{The geometric phase of a pair}
+
+Real scalar transport on half-densities has positive unit coefficient before its geometric phase when the scalar subprincipal transport is trivial.
+On a continuously framed real invariant line the same conclusion follows from local unitarity and reality of the transport equation after dividing its first-order equation by \(i\).
+The absolute squared amplitude for a boundary column is normalized by its norm squared times absolute normal group speed.
+For a complementary two-leg band the scalar phase is
+\begin{equation}\label{e18}
+                                  (-1)^{d-1}.
+\end{equation}
+To compute the phase, keep the two legs labeled and replace their flux coefficients by positive unit transfers.
+We can then deform the scalar canonical graphs without identifying their polarization spaces.
+Continuously decrease \(h\) to zero, keeping normalized momentum, frame and initial flight fraction fixed and using the varying return time.
+The full time map is identity locally along this deformation.
+Its normalized geometric symbol varies continuously in the discrete Maslov phases, by using parameter-dependent nondegenerate phase charts.
+
+At \(h=0\) every flight is a semicircle.
+Interpolate the two scalar slownesses to equality, keeping both larger than \(p\), and rescale time.
+With unit positive transfers the two reflections unfold across the equator to the full circuit on \(S^d\), equivalently even scalar extension.
+The shifted square root \(\sqrt{-\Delta_{S^d}+(d-1)^2/4}\) has eigenvalues \(\ell+(d-1)/2\), and the shift changes the generator only in order \(-1\).
+Its value at \(2\pi\) proves \eqref{e18} on both cuts.
+This argument compares \emph{individual histories} even in the presence of other coincident graphs.
+At protected contacts the same phase results by equality of the linearized paths.
+
+\subsection{From the trace to the counting function}
+
+For a pair let \(Q\) denote its ordered two-conversion trace with the polarization transports in their chosen frames and without \eqref{e18}.
+The two choices of starting sheet give the same trace, since \(\operatorname{tr}(AB)=\operatorname{tr}(BA)\) also for rectangular matrices of compatible sizes.
+Suppose that, up to null sets, only two-flight pairs contribute at \(T\).
+When \(Q\) has one common sign on all contributing pairs, \eqref{e17} and integration over the two starting offsets give
+\begin{equation}\label{e19}
+ \D(a,C)\ \ge\ \frac{1}{(2\pi)^d}
+      \sum_{\rm pairs}\int_{\mathcal E_T}|Q|\,dy\,d\eta .
+\end{equation}
+Here each pair is counted once, cut on one designated sheet, and \(\mathcal E_T\) is its retained section at time \(T\).
+The other cut is its measure-preserving image.
+
+To see the estimate, integrate \(\hbar^d e^{-iTR} f(\hbar R)\) against \(dN\).
+Polynomial terms vanish in the limit by nonstationary phase.
+For finite \(\D\), integration by parts bounds the remaining limsup by \(T\D\int v^{d-1}f(v)\,dv\), with the differentiated cutoff term \(o(1)\).
+The two offset lengths sum to \(T\), cancelling the factor from differentiating the oscillation.
+This proves \eqref{e19}, which is immediate if the limsup is infinite.
+In particular this argument concerns the sharp count, independently of the existence of heat or Riesz coefficients.
+
+\section{Boundary projections for finitely many speeds}\label{s6}
+
+Write \(n_i=1/c_i\) and use the energy form \(\sum_i c_i^2\int|\nabla u_i|^2\) on \(H^1\) vectors with trace in \(W\).
+Add the bounded potential and a smooth Hermitian form on the allowed traces.
+The trace inequality gives a lower bound and closedness after shifting.
+Normal ellipticity follows by the positive decaying conormals at spectral parameter zero.
+Write \(U_0\) for a matrix whose columns form an orthonormal basis of \(W\), and
+\[
+ Z=\operatorname{diag}(z_i),\quad z_i=c_i^2\sqrt{n_i^2-p^2}.
+\]
+For evanescent roots use positive imaginary square roots.
+The matrix \(U_0^* ZU_0\) is invertible away from thresholds since its quadratic form has nonnegative real and imaginary parts with positive sum on nonzero vectors.
+If input and output are \(u,v\), the leading conditions read \(u+v\in W,\ U_0^*Z(v-u)=0\).
+When all channels propagate the unit-flux matrix is
+\begin{equation}\label{e20}
+ R=2Z^{1/2}U_0(U_0^*ZU_0)^{-1}U_0^*Z^{1/2}-I .
+\end{equation}
+It is a Hermitian involution.
+For two different speed blocks \(Q=\operatorname{tr}(R_{ik}R_{ki})=\|R_{ki}\|_{\mathrm{HS}}^2\).
+Both the potential and the order-zero wall term disappear at this order.
+For two possibly multiple speeds the off-block in \eqref{e20} vanishes exactly when \(Z^{1/2}W\), equivalently \(W\), splits over the speed spaces.
+Thus every genuine such mixing gives \eqref{e19} on \eqref{e12}.
+
+\subsection{Which speed pairs interact?}
+With several distinct speeds two difficulties arise.
+A third channel can be evanescent at a momentum where the first two propagate.
+Also, several different words might return at the same time.
+We show that choosing the earliest two-flight resonance among the interacting pairs resolves both problems.
+
+ Group equal speeds, using \(i,j\) henceforth for distinct speed spaces. Put
+\[
+ K(p)=U_0(U_0^* Z(p)U_0)^{-1}U_0^* .
+\]
+Call \(i,j\) adjacent if \(K_{ij}\) is not identically zero on \(0<p<\min n_k\).
+Adjacency is symmetric there.
+This graph has an edge, since otherwise \eqref{e20} would split, forcing \(W\) itself to split by invariance under the block projections.
+
+Adjacency is the same on every open interval between thresholds, including for entries involving closed channels.
+Indeed continue the square roots in \(p^2\) through the lower half-plane, where all roots have positive real part.
+The compressed matrix is invertible there and at every regular real value, with the positive imaginary roots on the closed channels.
+Analytic continuation in local charts across these real intervals proves the assertion.
+Thus nonedges never transfer at principal order and an edge is nonzero away from a discrete subset of any regular interval.
+The identity
+\[
+ K-K^*=K^*(Z^*-Z)K
+\]
+follows by subtracting the two compressed inverses.
+It shows that \(K_{ij}=K_{ji}^*\) at a given momentum if neither endpoint has an edge to a closed channel there.
+On open rows and columns \eqref{e20} gives the physical coefficients even when there are also closed channels.
+In particular the two-flight product for such a pair is again a squared Hilbert–Schmidt norm.
+This step matters because in general the open-channel reflection after eliminating closed modes need not be Hermitian.
+
+\subsection{The earliest resonance}
+
+Let \(S\) be the least slowness sum over edges.
+Choose the \emph{least band time \(T\) over all edges}, attained since each ratio has finitely many bands.
+In particular \(T\le (26\pi/25)S\).
+The two minima need not be realized on the same edge.
+
+In a mixed returning cyclic word of nonzero principal amplitude at least two changes of speed occur, all on edges.
+If there are at least three changes, then twice the sum of the slownesses over the word is at least \(3S\), by adding the endpoint slownesses at the changes.
+Its time exceeds \(T\) by \eqref{e15} and the individual flight bounds of Section~\ref{s3.4}.
+If there are exactly two changes, there are just two speeds and their counts are equal.
+A word of length at least four then has slowness sum at least \(2S\).
+Thus positive-volume contributions at \(T\) are all two-flight pairs.
+
+For widely disparate speeds a relative error in \eqref{e15} alone may not suffice to rule out interaction with a closed channel.
+We use an additive error.
+Put \(\tau_*=\tau(0)\).
+By \eqref{e7}, the bound on \(F,F'\) in Section~\ref{s3.4} and \(\tau'=l\Theta'\), we have \(|\tau'|<1/64\) for \(0\le l\le q\), with \(\tau_*>2\).
+Thus a pair with slownesses \(u<v\) has
+\[
+ |T_{uv}-(u+v)\tau_*|\le p/32\le q u/32 .
+\]
+Suppose a pair \(u,v\) at time \(T\) had an adjacent closed channel \(a<p\le q u\).
+Take a band of the shorter edge \(a,w\) with \(w\in\{u,v\}\).
+The smaller slowness there is \(a\).
+Its time is less than the time for \(u,v\), because
+\[
+ T_{uv}-T_{aw}\ \ge\ \tau_*(u-a)-q(u+a)/32
+ \ \ge\ u\big((1-q)\tau_*-q(1+q)/32\big)>0 .
+\]
+This contradiction excludes every such closed neighbor.
+The squared-norm argument now applies to \emph{all} contributors.
+The selected off-diagonal block is nonzero on a set of positive measure, and Section~\ref{s4} retains more than half the frames there.
+All the traces have common phase \eqref{e18}, proving Theorem~\ref{B} by \eqref{e19}.
+A genuinely decoupled direct sum satisfies the scalar nonperiodic theorem on each sheet.
+
+\section{Lamé reflection and the Rayleigh contribution}\label{s7}
+
+\subsection{The sagittal reflection matrix}
+
+The elastic energy form is
+\[
+ \int_M \{\lambda_L|\operatorname{div}u|^2+
+      2\mu|\operatorname{sym}\nabla u|^2\}\,dV_g
+\]
+on \(H^1_0(TM)\) or \(H^1(TM)\).
+Korn's inequality gives the physical realizations.
+The principal matrix is \(\mu|\xi|^2I+(\lambda_L+\mu)\xi^\sharp\otimes\xi\), with longitudinal rank 1 and transverse rank \(d-1\).
+Thus Theorem~\ref{A} uses exactly the two speeds in \eqref{e1}.
+The local construction in \cite[Sections~2 and~4--6]{SUV} motivates the following direct check of dimensions and signs.
+Bulk diagonalization divides by \((\lambda_L+\mu)|\xi|^2>0\).
+Transport is on the full projected bundle.
+The lower curvature terms in normal coordinates give no additional scalar phase.
+No division by \(\lambda_L\) is needed.
+
+Use the positive tangential direction and the inward normal in the sagittal plane. Put
+\[
+ a_0=\sqrt{n_P^2-p^2},\quad b_0=\sqrt{n_S^2-p^2},\quad D_0=b_0^2-p^2.
+\]
+Write \(z=-1\) for incidence and \(z=+1\) for departure.
+The displacement columns are \((p,za_0)^t\) for the longitudinal wave (P) and \((-zb_0,p)^t\) for the in-plane shear wave (SV).
+With common traction factor suppressed the two matrices are
+\[
+ B_z^D=\begin{pmatrix}p&-zb_0\\za_0&p\end{pmatrix},\qquad
+ B_z^F=\begin{pmatrix}2zpa_0&-D_0\\D_0&2zpb_0\end{pmatrix}.
+\]
+Indeed the traction on \(u\) divided by \(i\mu\) in this sign convention is \((\lambda_L/\mu)(k\cdot u)N+(k\cdot N)u+(u\cdot N)k\), \(N\) inward.
+Each of the \(d-2\) orthogonal shear (SH) directions has row \(1\) or \(zb_0\).
+They reflect with coefficient \(-1\) at a clamped wall and \(+1\) at a free wall, without conversion.
+
+The sagittal determinants are \(p^2+a_0b_0,\ D_0^2+4p^2a_0b_0\), positive when both propagate, nonzero when just S propagates by \(a_0\in i\mathbb R_+\).
+The lengths of the columns and normal velocities give flux weights \(a_0,b_0\).
+Solving \(-B_+^{-1}B_-\), the entries in the order \(P\to SV,SV\to P\) before flux conjugation are
+\[
+ \frac{(2pa_0,-2pb_0)}{p^2+a_0b_0},\qquad
+ \frac{(-4pa_0D_0,4pb_0D_0)}{D_0^2+4p^2a_0b_0}.
+\]
+The two ordered cyclic products have trace \(-q_{\mathcal B}\), where
+\begin{equation}\label{e21}
+ q_D=\frac{4p^2 a_0b_0}{(p^2+a_0b_0)^2},\qquad
+ q_F=\frac{16p^2 a_0b_0D_0^2}{(D_0^2+4p^2a_0b_0)^2}.
+\end{equation}
+Reflection in the radial plane splits the in-plane SV line from the \(d-2\) odd directions along the whole flight.
+P is framed by unit velocity and SV by its oriented quarter-turn, since the ordered pair of positive angular direction and negative radial direction gives the same orientation at both ends.
+Real isometric transport therefore has sign \(+1\) in these frames through the turn.
+For a shear start the return has rank one.
+There is no multiplicative shear degeneracy in \eqref{e21}.
+On the selected bands \(0<p/n_P\le11/16<1/\sqrt2\), hence \(D_0>0\).
+The trace sign including \eqref{e18} is \((-1)^d\) on both cuts.
+Equations \eqref{e12}, \eqref{e15}, \eqref{e19} and Section~\ref{s4} prove the failure of the sharp two-term law in Theorem~\ref{A}.
+
+\subsection{A lower bound in dimension three}
+ In the units \(n_P=1,\ n_S=2\), the whole interval \((67/128,68/128)\) works in \eqref{e10}.
+Here \(1/4<p^2<3/10,\ 3/2<a_0b_0<2,\ 3<D_0<4\).
+In \(q(x)=4x/(1+x)^2\) use
+\[
+ 1/8<x_D=p^2/(a_0b_0)<1/5,\qquad
+ 3/32<x_F=4p^2a_0b_0/D_0^2<4/15 .
+\]
+Thus \(q_D>32/81,\ q_F>384/1225\), both \(>1/4\).
+Even retaining only phase constancy on each starting sheet and leaving the relative phase undetermined, the reverse triangle factor is \((\tau_S-\tau_P)/T\ge22/78>1/4\), where these are the two actual flight times.
+With half the frames and \(\Delta_p=(68^2-67^2)/128^2=135/16384\), the bound is
+\[
+ \frac{4\pi^2\Delta_p}{(2\pi)^3}\cdot\frac12\cdot\frac14\cdot\frac14
+       =\frac{135}{1048576\pi}.
+\]
+Equation \eqref{e19} actually permits dropping the last \(1/4\).
+The leading coefficient in \eqref{e1} uses the volume after deformation.
+
+\subsection{Surface waves and the analytic formula}
+ For \(p>n_S\) both outgoing roots are positive imaginary.
+The clamped determinant is positive, and the free determinant vanishes just when
+\[
+ (2-t)^2=4\sqrt{1-\gamma^2t}\sqrt{1-t},\qquad t=n_S^2/p^2\in(0,1).
+\]
+Squaring and removing \(t=0\) gives \(P=t^3-8t^2+8(3-2\gamma^2)t-16(1-\gamma^2)\).
+No sign is lost.
+Since \(P(0)<0<P(1)=1\) and
+\((1-t)P'-(1-P)=(1-t)^2(7-2t)\), every zero in the interval is simple and upward. There is one root \(t_R\), with a one-dimensional sagittal kernel. No SH state is decaying and free there. At \(\lambda_L=0\) the zero normal P root at threshold is not a decaying state.
+
+For the analytic case apply Section~\ref{s2} and \cite[Fact~1.5, Theorem~1.8 and (1.27)--(1.28)]{CFLV}.
+Set \(k=d-1,\ G=v_k n_S^k/[4(2\pi)^k]\), \(H_0(x)=\sqrt{(1-x^2)(x^2-\gamma^2)}\), and
+\[
+ I_D=\frac{4k}{\pi}\int_\gamma^1 x^{k-1}\arctan\frac{H_0(x)}{x^2}\,dx,\quad
+ I_F=\frac{4k}{\pi}\int_\gamma^1 x^{k-1}\arctan\frac{4x^2 H_0(x)}{(2x^2-1)^2}\,dx .
+\]
+Use limits at poles. Then \(N=aR^d+|Y|b_{\mathcal B}R^{d-1}+o(R^{d-1})\) with
+\begin{equation}\label{e22}
+ b_D=-G(\gamma^k+d-1+I_D),\qquad
+ b_F=G(4t_R^{-k/2}+d-3-\gamma^k-I_F).
+\end{equation}
+The complementary free arctangent contributes \(2(1-\gamma^k)\) on changing conventions.
+The isolated surface state alone contributes \(v_k(2\pi c_S\sqrt{t_R})^{-k}\), already included once.
+The same local coefficients occur in the smoothed asymptotics for the smooth counterexamples.
+
+\paragraph{Normalization of the free coefficient.}
+One can also see the multiplicity in \eqref{e22} by comparing the sagittal problem with slip, which prescribes zero normal displacement and zero tangential traction.
+Normalize tangential momentum and shear speed to one.
+Put
+\(g=\gamma^2,\ z=\omega^2,\ A=\sqrt{1-gz},\ B=\sqrt{1-z}\),
+with the roots continued from below threshold through the upper half-plane.
+The determinant of the two slip rows in the displacement basis above is \(-iAz\).
+Up to constant factors chosen to give positive values below the spectrum, the clamped and free determinant ratios to slip are
+\[
+   \frac{1-AB}{Az},\qquad -\frac{(2-z)^2-4AB}{Az}.
+\]
+The zeros at the origin cancel.
+In the half-line spectral shift convention of \cite{CFLV}, take minus the continuous argument divided by \(\pi\).
+The free shift jumps by one at \(t_R\).
+For \(1<z<1/g\) the two shifts are
+\(-\phi_D/\pi\) and \(1-\phi_F/\pi\), where \(\phi_D,\phi_F\) are the respective arctangents in \(I_D,I_F\) at \(x=z^{-1/2}\). Above both thresholds the shifts are \(-1/2\) and \(1/2\). At \(g=1/2\) use the one-sided limits.
+
+Even extension of the tangential displacement and odd extension of the normal displacement give the sagittal slip density \(G(\gamma^k-1)\).
+Integration of the shifts against \(4Gk x^{k-1}\,dx\) adds
+\[
+  G(-2\gamma^k-I_D),\qquad
+  G(4t_R^{-k/2}-2\gamma^k-I_F),
+\]
+respectively. Adding the \(d-2\) SH contributions of \(-G\) or \(G\) gives \eqref{e22}.
+
+\subsection{Extension beyond positive strain energy}
+ If \(\mu>0,\lambda_L+\mu>0\) but \(d\lambda_L+2\mu\le0\), the form is still bounded below up to an \(L^2\) shift.
+In a frozen half-space Fourier transform tangentially and align the first direction with the tangential frequency.
+The sagittal strain is exactly a two-dimensional strain, controlled positively by \(\mu,\lambda_L+\mu>0\).
+The remaining terms are \(\mu(|u'_{\rm SH}|^2+p^2|u_{\rm SH}|^2)\).
+
+The two-dimensional strain controls the full gradient in this Fourier norm.
+For clarity, scale \(p=1\), and write the sagittal components as \(v,w\).
+If coercivity failed, unit \(H^1\) pairs could have \(v,w',v'+iw\to0\) in \(L^2\).
+Integration by parts gives \(\langle v',w\rangle\to0\), since \(|v(0)|^2\le2\|v\|\|v'\|\) and the trace of \(w\) is bounded.
+Expanding the third square contradicts unit norm.
+The zero frequency is immediate.
+
+Interior ellipticity and a partition into small frozen charts absorb the principal errors, and derivatives of cutoffs and connections cost an arbitrarily small gradient term plus \(C\|u\|^2\).
+This proves the shifted form bound and excludes a decaying static null solution by Green's formula.
+Hence the boundary problems are regularly elliptic.
+One may shift and discard finitely many nonpositive eigenvalues.
+An \(O(1)\) shift inside the square root changes the frequency cutoff by \(O(R^{-1})\), so existence of a sharp second coefficient is invariant by squeezing in both directions.
+The transport and determinant argument is unchanged, giving the counterexamples also for every \(0<\gamma<1\) in this convention.
+Equation \eqref{e22} is only needed here in its physical range.
+
+\section{Finitely many smooth sheets with crossings}\label{s8}
+
+For a uniaxial crystal the two characteristic speeds coincide on the optic axis.
+Even away from crossings, a ray that can choose its outgoing sheet at every hit may undergo many impacts in a short time.
+We divide the evolution into short steps and remove starts admitting two hits within a step.
+The key estimate sums the losses in squared norm.
+
+\begin{lemma}[Finite sheets]\label{finite} Let \(L\) be a nonnegative regularly elliptic self-adjoint differential boundary problem of order two on a compact manifold as in Theorem~\ref{D}, with smooth coefficients and normal local boundary rows of orders zero and one. Assume its frozen half-line forms are nonnegative. Suppose the principal eigenvalues are \(h_i^2\) for a finite list of positive degree-one Hamiltonians, smooth off zero even through coincidences, with fixed ranks away from the closed crossing set. Assume positive fiber curvature and strict wall convexity for every sheet as in Section~\ref{s2}. The ordering of the sheets may change. Require that the crossing set on each interior unit shell have flow saturation of measure zero and that transverse wall states meeting a crossing have section measure zero. These last conditions hold, for instance, for a countable union of smooth strata of codimension at least two on the interior shell and positive codimension in each transverse boundary shell. If every finite regular word has null periodic section and the interior closed rays avoiding the wall form null sets, then
+\begin{equation}\label{e23}
+ N(R)=aR^d+bR^{d-1}+o(R^{d-1}).
+\end{equation}
+Here \(a\) counts all phase volumes with ranks.
+Equivalently \(b\) is the coefficient of \(t^{-(d-1)/2}\) in the heat trace divided by \(\Gamma((d+1)/2)\).
+In particular the geometric hypotheses with analytic Hamiltonians and wall suffice by Section~\ref{s2}.
+
+\end{lemma}
+
+\subsection{Local spectral input}\label{s8.1}
+
+We use the short-time estimates of Ivrii~\cite{Ivr}, Sections~4.3--4.4, especially (4.4.24), (4.4.29), (4.4.35)–(4.4.45), Theorems 7.3.2 and 7.3.11(i),(iii), and the boundary strip discussion at the start of Section~7.4.1, pp. 681–682.
+See also \cite[Example~3.1.1]{IvrSurvey} for the homogeneous reduction.
+We use the local estimates \emph{before} imposing a global billiard hypothesis.
+
+Put \(H=\sqrt L,\ \hbar=R^{-1}\).
+For a smooth scalar spatial weight \(0\le w\le1\) let \(N_w\) count with weights \(\langle w u_j,u_j\rangle\) on normalized eigenfunctions.
+We need three local estimates.
+
+\paragraph{Spatial weights.} There is a two-coefficient local Weyl expression \(a_w R^d+b_w R^{d-1}\), linear in the weight, with
+\begin{equation}\label{e24}
+ \limsup R^{1-d}|N_w(R)-a_w R^d-b_w R^{d-1}|
+                 \le C\int_M w\,dx .
+\end{equation}
+Here and below smooth squares or finite sums of smooth squares suffice.
+In particular the bound for a collar of width \(l\) is \(O(l)\), \emph{after retaining its boundary coefficient}.
+For an interval of fixed length in frequency the normalized weighted mass has the same volume bound with a constant depending on the length.
+For a fixed Schwartz function \(g\) this gives
+\begin{equation}\label{e25}
+ \limsup R^{1-d}\operatorname{Tr}\big(w\,|g(H-R)|\big)
+                  \le C_g\int_M w\,dx .
+\end{equation}
+Subtract the counts at the endpoints of each unit interval and sum, using the global \(O((1+R)^{d-1})\) unit-window bound for tails.
+\paragraph{Interior phase space cutoffs.} In an interior compact set, \eqref{e25} with \(B_\hbar^*B_\hbar\) in place of \(w\) has right side \(C_g\sum_i\int |b|^2\,d\mu_i\), where \(b\) is a scalar principal symbol and \(d\mu_i\) is the unit shell measure with ranks. For symbols supported at distance at least \(l\) from the wall the constant can be taken \(C_g/l\), \(0<l\ll1\). To see this use (4.4.24), (4.4.29) with time support \(c l\). For fixed \(l\) the short-time expansion is valid this long with a uniform small \(c>0\). Cover by interior coordinate balls of radius comparable to \(l\), rescale position by \(l\), semiclassical parameter to \(\hbar/l\) and time by \(l\). The rescaled principal coefficients are uniformly smooth and dilation is uniformly microhyperbolic near energy one. One may localize the trace by a squared partition on the output of \(B_\hbar\), cutting its kernel to the corresponding slightly larger balls modulo negligible errors.
+
+For a fixed unit frequency interval about \(R+j\), majorize by a nonnegative Schwartz function of \(l(\hbar^2L-(1+j\hbar)^2)/\hbar\), with Fourier support in \((-c,c)\) and value at least one on \([-4,4]\).
+A rescaled square of a Fourier cutoff suffices.
+The leading trace is \(\hbar^{1-d} l^{-1}\) times the integral of that function of one variable times \((2\pi)^{-d}\int |b|^2\operatorname{tr}\delta(1-L_{\rm prin})\,dx\,d\xi\).
+The last shell measure is half the one for degree-one roots.
+The squared partition sums out.
+Lower terms may depend arbitrarily on the fixed \(l\), symbol and \(j\).
+Take the limsup first for each fixed interval, then sum using the global unit-window bound and Schwartz decay.
+This proves the stated dependence.
+Frequencies outside a slightly enlarged annulus are negligible for interior cutoffs by ellipticity.
+\paragraph{Smoothing the spectral endpoint.} For \(w\) supported in the interior the expression in \eqref{e24} has error \(o(R^{d-1})\) after smoothing the \emph{squared} spectral endpoint \(1\) of \(\hbar^2 L\) with \(\hbar^{-1}\rho(\cdot/\hbar)\), where \(\rho\) is even Schwartz of integral one and \(\widehat\rho=1\) near zero with sufficiently small compact support. This is the short-time Tauberian approximation itself, prior to the estimate of its difference from the sharp projector. In detail, localize the endpoint by a fixed smooth energy cutoff equal to one near 1. For this density the Fourier transform with short time cutoff has the expansion of Sections~4.3--4.4 with coefficients \(\kappa'_j\) through arbitrary order, uniformly on a small interval about 1. Integrate there, using a smooth lower endpoint and the smooth functional calculus for the part below it. The smooth cutoff away from the endpoint commutes with smoothing up to negligible errors by the vanishing moments of \(\rho\). This gives \(\kappa_0,\kappa_1\) with error \(O_w(\hbar^{2-d})\). Only the Fourier-cutoff approximation is used at scale \(\hbar\), not a claim for arbitrary compact spectral mollifiers at that scale.
+
+\paragraph{Uniformity in the leading error of \eqref{e24}.} In the rescaling \(\hbar^2L\) the principal symbol and boundary rows are the homogeneous highest terms. The fixed positive energy is microhyperbolic by dilation. At a real normal root use the covector dilation direction with that root's own normal component.
+
+For a decaying half-line eigenfunction use the unitary \(v(x_n)\mapsto r^{1/2}v(rx_n)\), which carries the domain at \(\eta\) to that at \(r\eta\) and multiplies the energy by \(r^2\).
+The derivative at one is twice the energy on the eigenspace, including the variation of the boundary domain.
+This is the homogeneous boundary microhyperbolicity check, including at multiple roots.
+The highest normal coefficient is invertible, the boundary problem complementing, and the frozen realizations bounded below, as required for the lower endpoint \(-\infty\).
+The leading error weight \(M_0\) in (7.3.34) for equal localizers is the derivative of phase volume with the \emph{square} of the localizer.
+Its density is bounded by homogeneity and ellipticity.
+
+One fixes a finite local microhyperbolicity cover and corresponding short times before choosing the spatial cutoffs.
+Derivatives of the fixed cutoffs affect lower-order errors, which vanish before shrinking the collar.
+This is the order of limits in \eqref{e24}.
+No global propagation estimate through an axis is used.
+
+\subsection{Short pieces of the flow}\label{s8.2}
+
+Each finite prefix misses crossings and thresholds almost everywhere by the hypotheses and the symplectic section property.
+The boundary outgoing problem is nonsingular there after discarding a further null set if necessary.
+To see the latter fix the base and tangential direction, and fix nonzero tangential momentum while varying positive frequency.
+On each regular interval the outgoing plus decreasing normal solution space is analytic in frequency.
+It is the continuation of the upper-half-frequency decaying space, by the sign of normal velocity.
+Complex roots are taken as a group by contour projection.
+For frequency in the open upper half-plane this space is complementary to the boundary kernel by self-adjointness and nonnegativity of the half-line realization, since the square of that frequency is off its spectrum.
+Thus the boundary determinant in an analytic local frame cannot vanish identically on a regular interval.
+Homogeneity and Fubini give the section assertion.
+Crossings at the wall were separately excluded.
+
+\paragraph{Two impacts in a short interval.} For \(0<\delta\ll1\) remove the interior states from which \emph{some} branch has two or more wall encounters in time \(\delta\). Their shell measure is \(O(\delta^3)\), with the same bound backwards. Indeed the time to the first hit is at most \(\delta\), and the next complete flight after that hit has length in time at most \(\delta\). Its launching gap \(r_j\) in \eqref{e4} lies in \([0,C\delta^2]\). Uniformity follows since transverse launches away from grazing have a uniform positive collar time. At the first hit the tangential covector is unchanged. For each possible outgoing sheet its gap strip has section measure \(O(\delta^2)\) by the nonvanishing differential on its compact grazing face. Integrating the initial incoming offset over at most \(\delta\) in the suspension measure proves the estimate. This uses no independence of successive impacts and no nesting of projected coballs. The estimate also holds for the union of these bad sets in the space of directions pulled back to \emph{any} unit shell. Radial rescaling between finitely many smooth positive shells has bounded Jacobian.
+
+Remove as well crossings, thresholds, exceptional outgoing data and endpoints exactly on the wall.
+These cost zero measure by the preceding argument and variation of the initial offset.
+The remaining starts form an open regular set on which each tree for this step has at most one reflection along any branch.
+Equivalently use compact subsets of this set exhausting it up to arbitrarily small additional measure.
+The exclusions include all paths with infinitely many impacts during the step.
+
+\subsection{Removing exceptional paths in a spectral window}\label{s8.3}
+
+Fix a nonnegative smooth interior weight \(w\). We prove
+\begin{equation}\label{e26}
+ R^{1-d}\int a(t)e^{itR}\operatorname{Tr}(w e^{-itH})\,dt\longrightarrow0
+ \qquad(a\in C_c^\infty(\mathbb R\setminus\{0\})).
+\end{equation}
+Take a finite time partition into intervals about \(T\ne0\) of radius smaller than the time to the wall from \(\operatorname{supp}w\), and smaller than \(|T|/2\).
+This partition is fixed independently of the subsequent subdivision.
+Ignoring a unit scalar, each trace is \(\operatorname{Tr}(U(T)B_R w)\), with \(U(t)=e^{-itH}\), \(B_R=g(H-R)=\int b(s)e^{isR}U(s)\,ds\) and \(b(s)\) supported in that short interval about zero.
+
+Take \(\delta=|T|/m,\ D=U(T/m)\).
+Construct an interior positive contraction \(K_\hbar\) microsupported at good starts for this step so
+\begin{equation}\label{e27}
+ \limsup R^{1-d}\operatorname{Tr}((I-K_\hbar)|B_R|)
+                         \le C_g'\delta^{3/2} .
+\end{equation}
+Take \(l=\delta^{3/2}\).
+First use a smooth spatial square equal to one past distance \(2l\) and zero up to distance \(l\).
+Its loss is \(O_g(l)\) by \eqref{e25}.
+In the remaining interior exhaust the good conic starts by compact sets simultaneously for all sheets on an annulus containing the shells.
+This removes at most \(C\delta^3\) in shell volume by Section~\ref{s8.2}, including an extra allowance \(\delta^3\) for the smooth transitions.
+The interior estimate after \eqref{e25} costs \(O_g(\delta^3/l)\) for this removal.
+Both losses are \(O_g(\delta^{3/2})\).
+
+For example take the square of a scalar pseudodifferential cutoff with symbol in \([0,1]\) between the spatial factors, dividing by \(1+O_\delta(\hbar)\) if needed for contractivity by sharp Gårding.
+To estimate the complementary symbol one can majorize it by a smooth square on the discarded open set plus \(O_\delta(\hbar)\) in operator order.
+High and low frequency tails after spatial localization are negligible by interior calculus.
+This proves \eqref{e27} with the leading constant independent of \(m\).
+
+The following elementary inequality avoids multiplying the phase volume loss by \(m^2\).
+For positive contractions \(K_j\), set \(v_0=u,\ v_j=K_jv_{j-1}\), \(L_0=\|u\|^2-\|v_m\|^2\).
+Then
+\[
+\begin{aligned}
+ \sum_j\|(I-K_j)^{1/2}v_{j-1}\|^2&\le L_0,\\
+ \|u-v_m\|^2&\le 2\sqrt{L_0\sum_j\langle(I-K_j)u,u\rangle}-L_0\\
+ &\le\sum_j\langle(I-K_j)u,u\rangle .
+\end{aligned}
+\]
+
+The first inequality follows by summing \(I-K_j\le I-K_j^2\) on the successive vectors.
+The middle estimate telescopes \(\langle u,u-v_m\rangle\) and uses Cauchy–Schwarz.
+
+Apply this to the conjugates \(D^{-j}K_\hbar D^j\), \(0\le j<m\), on eigenvectors.
+Since \(|B_R|\) commutes with \(D\), the normalized error in replacing \(U(T)\) by \(V=(D K_\hbar)^m\) is at most
+\begin{equation}\label{e28}
+ \|w\|\big(R^{1-d}\operatorname{Tr}|B_R|\big)^{1/2}
+       \big(mR^{1-d}\operatorname{Tr}((I-K_\hbar)|B_R|)\big)^{1/2}
+       =O_{g,w}(\sqrt m\,\delta^{3/4})+o_m(1).
+\end{equation}
+Here \(R\to\infty\) first.
+This argument uses a single unitary operator and makes no assumption about independence of different histories.
+
+Fix \(m\).
+The short factor \(U(s)\) starts in the interior support of \(w\).
+Exclude a neighborhood of arbitrarily small shell measure of those initial states that meet a crossing on this short segment.
+On the remaining compact sets every piece of the evolution is a finite sum of regular graph operators as in Section~\ref{s5}.
+Before composing them, replace each scalar cutoff \(K_\hbar\) on the regular annulus by
+\[
+                  \sum_i P_i K_\hbar P_i ,
+\]
+where \(P_i\) are the microlocal transport projections onto the separated blocks, constructed to all orders.
+They sum to the identity there modulo smoothing errors.
+Since the principal symbol of the cutoff is scalar, this replacement costs \(O_m(\hbar)\) in operator norm, hence \(O_m(\hbar)\) in normalized trace against \(B_R\) by \eqref{e25}.
+Make the same replacement at \(w\) on the retained set.
+The resulting compositions preserve the mode across each artificial cut, up to negligible errors.
+
+The projection onto initial states of all possible stationary points of the trace phase, with \(s\) varying in the support, is null.
+Indeed stationarity in \(s\) requires energy one, and the other equations give a genuine finite-word return at \(T+s\ne0\).
+The artificial cuts preserve momentum.
+If \(s\) and \(T\) have opposite signs, the first part of the longer evolution retraces the short interior segment, which has no wall hit.
+The union over times is already covered by the null section sets and their suspensions, together with the null interior periodic set.
+
+On compact chart supports the stationary projection is compact.
+Remove a smooth neighborhood of it of arbitrarily small shell measure.
+In both removals insertion of an interior cutoff \(C_\hbar\) on the input side of \(w\) costs, by cyclicity, at most
+\[
+ (R^{1-d}\operatorname{Tr}|B_R|)^{1/2}
+ (R^{1-d}\operatorname{Tr}(|B_R|w C_\hbar C_\hbar^* w^*))^{1/2},
+\]
+which is arbitrarily small by the interior estimate.
+One may first insert an annular cutoff there by the same estimate.
+The remaining compact oscillatory integrals have no stationary point and decay by integration by parts, in arbitrary graph phase charts.
+Thus the normalized trace with \(V\) tends to zero.
+Let \(m\to\infty\) in \eqref{e28} to get \eqref{e26}.
+
+Finally the positive measures \(R^{1-d}dN_w(R+s)\) are locally bounded with polynomial tail control by the unit-window estimate.
+Every subsequential distributional limit has Fourier support at zero by \eqref{e26}, hence is a polynomial density.
+The limiting masses on all unit intervals are uniformly bounded by the same constant, so the polynomial is constant.
+Its value is not needed.
+
+Subtract the even smoothing of Section~\ref{s8.1} from the sharp endpoint.
+In frequency coordinates the test difference tends to
+\[
+               {\bf1}_{s\le0}-\int_{2s}^{\infty}\rho(v)\,dv .
+\]
+Indeed the exact lower limit is \(2s+s^2/R\) on \(s\ge-R\).
+Since \(|2s+s^2/R|\ge |s|\) there, the tails decrease rapidly and uniformly.
+The limiting test is odd off zero and the limiting measure has no atom there.
+Truncate and approximate off zero to get zero against every subsequential limit.
+This proves the sharp interior formula.
+Taking a partition by smooth squares into an interior weight and a collar, then letting its width go to zero in \eqref{e24}, proves \eqref{e23}.
+Integrating against the heat kernel identifies \(b\) as stated.
+This completes the proof of Lemma~\ref{finite}.
+
+\subsection{An alternative for two weakly nested sheets}\label{s8.4}
+
+For a uniaxial crystal with \(e_r-e_t\) of fixed weak sign, there is an independent way to obtain the cutoff estimate.
+It needs no quantitative dependence of the interior estimate on distance.
+Assume there are two smooth metric sheets, weakly nested in a fixed order.
+In place of excluding all trees with two hits in a step, one may keep all finite regular trees.
+
+We claim there is a constant \(C_1\) such that an infinite transverse history in time \(\delta\ll1\) must start at distance at most \(C_1\delta^2\) from the wall.
+Work near the accumulation point, in a common collar.
+Write \(r_i=1-\min_{\xi_n}h_i^2\), using the same boundary labels and covectors.
+For a short complete flight of duration \(t\) on \(i\), \eqref{e4} gives an \(O(t)\) change in section coordinates, \(r_i\asymp t^2\) and change in \(r_i\) of order \(O(t^3)\).
+Uniformity follows from compactness and strict convexity.
+An infinite pure tail is impossible even pointwise here, since relative gap changes are \(1+O(t)\) and a summable sequence cannot drive a positive gap to zero.
+Both labels therefore occur infinitely often.
+All hits converge to a common section point \(z_*\) with \(r_1=r_2=0\), and are within \(O(\delta)\) of it.
+The difference \(r_1-r_2\) has a fixed weak sign by nesting, so has zero differential at \(z_*\).
+Consequently, on a flight of either type,
+\[
+                    |\Delta r_1|\le C(t^3+\delta t).
+\]
+Sum back from \(z_*\) to see that both gaps at the first hit are \(O(\delta^2)\).
+Its incident normal speed is \(O(\delta)\), and bounded acceleration on the initial partial flight proves the claim.
+It also holds backwards.
+
+Here \(r_i\) is the squared-energy gap, a smooth positive multiple of the gap in \eqref{e4} near grazing.
+Beyond this spatial collar, almost every start has a finite regular tree through the step.
+Indeed a finitely branching infinite tree would have an infinite path.
+Compact exhaustion of the regular set at each fixed \(\delta\) and \eqref{e25} now give a loss \(O_g(\delta^2)\) in \eqref{e27}, hence \(O_{g,w}(\sqrt m\,\delta)\) in \eqref{e28}.
+This proves the required limit also by that route.
+The argument of Section~\ref{s8.2} covers nonnested sheets.
+
+\section{The Maxwell count and its analytic case}\label{s9}
+
+Let \(\Omega\) be a smooth bounded three-dimensional cavity.
+Use positive smooth real permittivity \(\epsilon\) and scalar permeability \(\mu_m>0\).
+For a uniaxial medium write the two equal principal permittivities as \(e_t\) and the remaining one as \(e_r\), with \(a\) a local unit optic axis.
+Require smooth \(e_t,e_r\) even at allowed isotropic points.
+The optical quadratics are
+\begin{equation}\label{e29}
+ h_o^2=|\xi|^2/(\mu_m e_t),\qquad
+ h_e^2=\xi\cdot\epsilon\xi/(\mu_m e_t e_r)
+ =(\xi\cdot a)^2/(\mu_m e_t)+|\xi_{\perp a}|^2/(\mu_m e_r).
+\end{equation}
+Indeed for \(k=\xi/\omega\), the equations are \(k\times E=\mu_m H,\ k\times H=-\epsilon E\).
+Use \(E\perp(k,a)\) for the ordinary wave, \(H\perp(k,a)\) for the extraordinary wave, and substitute in the other curl equation.
+The fields obey the two divergence constraints.
+At an axis the two transverse polarizations have a common speed.
+
+For the analytic result we assume that the dual metrics in \eqref{e29} are analytic up to the analytic wall, strictly convex there, and that the crossing sets satisfy Section~\ref{s8}.
+For example take any nowhere isotropic analytic uniaxial medium with the geometric conditions, allowing the optic axis to be tangent to the wall.
+The two axial directions in each fiber have codimension two in the interior unit shell, and the transverse wall exceptions have measure zero.
+Isotropic interior points lying on submanifolds of codimension at least two are also allowed.
+The theorem applies in particular to constant uniaxial crystals in analytic positively curved Euclidean containers.
+We count one positive Maxwell frequency per independent complex eigenfield.
+
+\subsection{An elliptic completion with two speeds}\label{s9.1}
+
+The Maxwell operator has an infinite-dimensional kernel of static fields. We add a longitudinal operator whose two speeds agree with the optical speeds. This permits the use of Lemma~\ref{finite} both for the completed operator and for the longitudinal part that must be subtracted.
+Set \(X=(E,H)\), \(\mathcal W=\operatorname{diag}(\epsilon,\mu_m I)\), \(C=(c,s)\), \(D=(-s,c)\).
+Work in the field norm with weight \(\mathcal W\).
+Let
+\[
+ M X=(i\epsilon^{-1}\operatorname{curl}H,-i\mu_m^{-1}\operatorname{curl}E),
+ \quad \operatorname{Dom}M=\{X\in H(\operatorname{curl})^2:(CX)_{\mathrm{tan}}=0\}.
+\]
+This is self-adjoint.
+In the unweighted Green pairing rotate the two field slots by the real determinant-one matrix with rows \(C,D\).
+It preserves the skew matrix coupling the curls and leaves the first slot with zero tangential trace, the second unrestricted.
+Minimal and maximal curl are adjoints by the curl Green formula.
+Applying the bounded positive weight gives the asserted weighted adjoint.
+Complex conjugation gives symmetry of the spectrum about zero.
+Condition \eqref{e2} is the standard lossless PEMC condition of Lindell and Sihvola~\cite[Section~4, (33)--(34)]{LS}, including its limiting cases.
+
+On scalar pairs take the weight \(\beta^{-1}\), where
+\[
+ \beta=\operatorname{diag}((\mu_m e_t e_r)^{-1},(\mu_m^2 e_t)^{-1}).
+\]
+Define \(G\phi=(\nabla\phi_1,\nabla\phi_2)\) on \(H^1\) pairs with \(C\phi=0\) at the boundary.
+It is closed, with closed range by Poincaré modulo its constant kernel.
+Its adjoint is
+\[
+ G^*X=-\beta\,\operatorname{div}(\mathcal W X),\qquad
+ D(\mathcal W X)_\nu=0 ,
+\]
+where the divergences are in \(L^2\) and the normal condition is in trace sense.
+We have \(MG=0\).
+In particular every nonzero Maxwell eigenfield satisfies \(G^*X=0\), including the normal row.
+Form the two nonnegative problems
+\begin{equation}\label{e30}
+      A=M^2+GG^*,\qquad P=G^*G.
+\end{equation}
+For \(A\) use the sum of the squared norms of \(MX,G^*X\) on their common domain.
+The decomposition \(\operatorname{ran}G\oplus\ker G^*\) reduces it.
+On the first summand \(A\) is unitarily equivalent to the positive part of \(P\) by polar decomposition and on the second it equals \(M^2\).
+In particular, exactly
+\begin{equation}\label{e31}
+             N_{\rm Max}(R)=\tfrac12(N_{\sqrt A}(R)-N_{\sqrt P}(R)).
+\end{equation}
+Neither an infinite longitudinal zero eigenspace nor a doubled sign is counted.
+
+\subsection{Boundary ellipticity and domains}
+
+We spell out ellipticity of \eqref{e30}.
+On smooth fields the essential rows of \(A\) are \((CX)_{\mathrm{tan}},D(\mathcal W X)_\nu\) and the natural rows are \((CMX)_{\mathrm{tan}},CG^*X\).
+These follow also from the orthogonal splitting, since \(MX\in\ker G^*\), and the form domain splits into \(\operatorname{Dom}G^*\cap\operatorname{ran}G\) and \(\operatorname{Dom}M\cap\ker G^*\).
+For \(P\) the rows are \(C\phi,D(\mathcal W G\phi)_\nu\).
+The principal longitudinal symbol of \(P\) has eigenvalues \(h_e^2,h_o^2\) by the chosen \(\beta\).
+The symbol of \(A\) adds to these the two physical signs of each sheet, so its ranks are 3 and 3, those of \(P\) are 1 and 1.
+This proves strong interior ellipticity after conjugating the weights.
+
+The essential rows have full rank because the tangential values along \(C\) are free to prescribe and \(D\) applied to the positive normal weight on a normal vector in direction \(D^t\) is positive.
+The highest normal rows of the natural conditions are independent on the kernel of the essential rows.
+This follows from the positive principal form on normal derivatives, paired by Green's formula with arbitrary free boundary values.
+More explicitly the free traces can be parametrized by \((DX)_{\mathrm{tan}}\) and \(C(\mathcal W X)_\nu\), since the normal weight is positive definite.
+In these coordinates the natural rows are their Green partners up to invertible factors.
+
+For nonzero tangential frequency a decaying static solution has zero frozen energy by integration by parts.
+For \(P\) this forces zero gradient.
+For \(A\) the two fields must be gradients of decaying potentials, by the vanishing curls.
+Their tangential condition forces \(C\phi=0\), the divergences and normal row then give a decaying static solution for \(P\).
+This proves the complementing condition.
+
+For clarity on domains, the common graph norm controls \(H^1\) up to \(L^2\).
+One proof freezes the first-order map \((M,G^*)\).
+On the line at unit tangential frequency its symbol controls \(H^1\) by ellipticity.
+The half-line estimate follows by compactness.
+The normal derivative is controlled by the first-order map plus the \(L^2\) norm since the normal symbol is injective.
+If unit \(H^1\) functions with essential rows had data tending to zero, a subsequence would converge locally in \(L^2\) to an \(H^1\) null solution with the essential rows, zero by the gradient argument.
+A cutoff vanishing near zero and one past a fixed interval, followed by the full-line estimate, gives convergence to zero also at infinity.
+This contradicts unit norm.
+The same proof with a converging sequence of tangential directions gives uniformity.
+Scaling, freezing in small charts and absorption give the asserted estimate on smooth fields.
+
+For weak fields first straighten the three essential trace coordinates by the smooth invertible change of unknowns just described.
+Tangential Friedrichs regularization preserves the zero rows.
+In these coordinates write the equations as a normal evolution with constant normal coefficient by a smooth left inverse of the normal matrix, together with the residual tangential equations obtained by projection off its range.
+The tangential commutators with the smooth first-order coefficients are bounded in \(L^2\) uniformly by the Friedrichs lemma.
+The regularized normal derivatives are in \(L^2\), and the distributional traces coincide with the curl and divergence traces by Green's formula.
+Apply the estimate and pass to the weak limit.
+Regular elliptic boundary regularity now gives the usual second-order realizations and compact resolvent.
+The frozen forms are nonnegative as well.
+
+\subsection{The two coefficients for analytic crystals}
+
+Consequently Section~\ref{s8} applies separately to \(A,P\) in the analytic setting, by Section~\ref{s2}.
+Formula \eqref{e31} proves the analytic Maxwell law with \eqref{e3} and the following intrinsic specification of its second coefficient.
+If \(a_{1/2}(L)\) denotes the coefficient of \(t^{-1}\) in \(\operatorname{Tr}e^{-tL}\) in three dimensions, including all normalization factors, then
+\begin{equation}\label{e32}
+                       b_{\rm Max}=\tfrac12(a_{1/2}(A)-a_{1/2}(P)).
+\end{equation}
+This is a local coefficient.
+For example each \(a_{1/2}\) can be computed by freezing the principal rows and symbol at the wall in orthonormal coordinates, integrating the trace of the time-one half-space heat kernel on the diagonal minus the corresponding whole-space kernel over inward depth and wall area.
+The full-space first odd term vanishes by parity for a second-order differential operator.
+Formula \eqref{e32} does not assume that the area term of a homogeneous isotropic PEC cavity persists for an anisotropic crystal.
+
+\section{A smooth uniaxial crystal with mode conversion}\label{s10}
+
+\subsection{Two inverse problems with a common radial length}\label{s10.1}
+
+A radial uniaxial crystal has exactly the same radial speed on both sheets.
+Two arbitrary copies of the construction in Section~\ref{s3} need not have the same radial arclength or the required ordering.
+We construct two warping functions \(s_1(r)<s_2(r)\) for \(0<r\le R_*\), of common arclength \(R_*\), with boundary radii 1 and \(1+h\).
+The difference is of order \(hr^3\) at zero.
+
+Start with the round arc \(x(r)=\sin(\sqrt{1-h^2}\,r)/\sqrt{1-h^2}\) up to \(x=1\). Use preliminary warps
+\[
+                     x,\qquad x+h x^3 .
+\]
+Let their angular functions be \(\Theta_1^0,\Theta_2^0\) in their own area radii.
+They are analytic for \(0<p<b_i\) with \(b_1=1,b_2=1+h\).
+Near \(p_0=1/2\) they are smooth jointly down to \(h=0\).
+This follows by the squared-variable substitution at the simple turning point and ordinary arclength integration past a fixed neighborhood of it.
+Both tend to \(\pi\).
+Moreover on a fixed compact neighborhood of \(p_0\)
+\begin{equation}\label{e33}
+            \Theta_2^0(p)-\Theta_1^0(p)=-2\pi p h+O_{C^k}(h^2)
+                 \quad\text{for each fixed }k.
+\end{equation}
+To check the sign, vary the second warp as \(x+u x^3\) with \(h\) fixed in the common background.
+The derivative in \(u\) at zero of \(2\int\sqrt{1-p^2/(x+u x^3)^2}\,dr\) over the allowed interval is \(p^2\tau_0(p)\).
+The turning endpoint contributes zero.
+Since the negative momentum derivative of that action is the angle, \eqref{e7} at zero gives \eqref{e33}, including the effect of the common moving endpoint by subtraction.
+
+Choose a small fixed \(\delta>0\), less than \(1/16\).
+Take \(\chi=1\) on \(|p-p_0|\le\delta/2\), zero for \(|p-p_0|\ge\delta\), using the switch of Section~\ref{s3} on either transition.
+Put
+\[
+ \delta_0=\pi p_0 h,\qquad
+ f_1=\chi(\pi+\delta_0-\Theta_1^0),\qquad
+ f_2=\chi(\pi-\delta_0-\Theta_2^0).
+\]
+Take a smooth positive bump \(\psi\) on \((1/8,1/4)\), zero and flat outside, analytic inside, with integral one. Set
+\begin{equation}\label{e34}
+        g_1=f_1,\qquad g_2=f_2-\psi\int (f_2-f_1)\,dp .
+\end{equation}
+Apply \eqref{e8} separately with \(F_i(x)=g_i(\sqrt x)/\sqrt x\) to the two preliminary inverse radial derivatives \(A_i^0=dr/ds_i\).
+This gives exactly \(\Theta_i=\Theta_i^0+g_i\).
+Integration of \eqref{e5} over \(0<p<b_i\) and Fubini give \(\int\Theta_i(p)\,dp=2\int_0^{b_i} A_i(s)\,ds\).
+The two original lengths were equal, so \eqref{e34} makes the two final lengths equal as well.
+
+We verify strict ordering, a point needed for genuine birefringence.
+Write \(r_i(s)\) for the new inverse arclength functions.
+Initially \(r_1^0(s)-r_2^0(s)\ge h s^3/(1+h)^3\) for \(0\le s\le1\), since \(z+h z^3=s\) implies \(z\ge s/(1+h)\) and \(dr_1^0/dx\ge1\).
+For \(h\le\delta\), \eqref{e33} gives
+\[
+ \|f_2-f_1\|_\infty\le C h\delta,\quad
+ \|(f_2-f_1)'\|_\infty\le C h,\quad
+ \left|\int(f_2-f_1)\right|\le C h\delta^2 ,
+\]
+with constants independent of small \(\delta,h\).
+In \eqref{e8} the first difference of numerators is thus \(O(h)\) on a set of \(x\)-length \(O(\delta)\) away from zero, plus \(O(h\delta^2)\) on the fixed compensator interval.
+The integral of \(z^{-1/2}\) over any interval of length \(l\) is at most \(2\sqrt l\).
+Thus \(\|D_2-D_1\|_\infty\le C' h\sqrt\delta\).
+The change in the inverse length difference through \(s\) is bounded by \(C'h\sqrt\delta\,s^3/3\).
+Choose \(\delta\) first so this preserves at least half the initial lower bound for \(h\le\delta\).
+This proves \(s_2(r)>s_1(r)\) away from zero.
+
+With \(\delta\) fixed, each individual \(D_i\) has every fixed norm \(O_\delta(h)\).
+Both inverse derivatives remain positive.
+On the compact changed zone the curvatures approach 1 by \eqref{e9} and at the center both warps are odd smooth with derivative one.
+Outside, each warp is the original sine or its cubic modification with just a shift in arclength.
+In particular all curvatures tend uniformly to 1 there too, and the two wall derivatives are \(h\) and \(h(1+3h)>0\).
+Both metrics are nontrapping and nonconstant.
+For the latter assertion the first has a plateau despite a round collar, and the second has nonconstant collar curvature from the cubic modification.
+There is smooth convergence in normalized arclength to the hemisphere.
+
+Take \(h>0\) sufficiently small with \(p_0h\) irrational, for instance \(h=2^{-N}/e\).
+On \(I=(p_0-\delta/2,p_0+\delta/2)\) the advances are complementary irrational multiples of \(\pi\).
+
+Outside it no nonempty word can have a positive-measure resonance.
+Indeed any nonnegative combination of the original analytic angles using positive counts is nonconstant, by the negative inverse-square-root derivative at the smallest used grazing radius, with any larger-radius term analytic there.
+On either transition of \(\chi\) an identity would give constant jets of that analytic combination at the \emph{outer} endpoint.
+The compensating bump has the same property at both endpoints.
+Other intervals use the original angles.
+The single-sheet region is included.
+The exceptional momenta are therefore countable.
+On \(I\) the returns are precisely the balanced words, and their shortest positive time \(T=\tau_1+\tau_2\) is constant.
+As before the entire statement up to this point concerns the optical rays.
+
+\subsection{Realization by a dielectric tensor}\label{s10.2}
+
+Use a Euclidean radius \(\rho\) defined by \(d\log\rho=dr/s_1(r)\) and \(\rho(R_*)=1\).
+It is \(r\) times a positive smooth function of \(r^2\) near the origin.
+Set
+\begin{equation}\label{e35}
+ \mu_m=1,\qquad e_t=(s_1(r)/\rho)^2,\qquad e_r=(s_2(r)/\rho)^2,
+ \qquad
+ \epsilon=e_t I+(e_r-e_t)\frac{x x^t}{\rho^2},\quad \rho=|x| .
+\end{equation}
+Here \(e_r-e_t=O(\rho^2)\) with smooth even quotient, so the tensor extends smoothly and is positive definite.
+It is strictly anisotropic for every \(\rho>0\).
+The ordinary metric is \(e_t(d\rho^2+\rho^2d\Omega^2)\), the extraordinary metric \(e_t d\rho^2+e_r\rho^2d\Omega^2\).
+These are exactly the two warps just constructed.
+The optic-axis set is radial momentum and the center.
+Its saturation is null.
+A transverse state launching radially at the wall is a null section set.
+
+\subsection{Flux, transport and the signed trace}\label{s10.3}
+
+In a radial plane at a point of the spherical wall take a positive unit tangent \(t\), inward normal \(N\), \(b=t\times N\), and let \(p\) denote Euclidean tangential slowness there (the Euclidean radius is one).
+Put
+\[
+       a=\sqrt{e_t-p^2},\qquad k=\sqrt{e_t(1-p^2/e_r)},\qquad
+       A_1=a,\qquad A_2=k/e_t .
+\]
+For ordinary amplitude \(u=E_b\), we have \(H_t=za u\).
+For extraordinary amplitude \(v=H_b\), we have \(E_t=-zk v/e_t\), by the curl equations.
+The \(b,t\) rows of \eqref{e2} are exactly
+\[
+              B_z=\begin{pmatrix}c&s\\ z s A_1&-z c A_2\end{pmatrix}.
+\]
+Poynting flux weights are \(A_1,A_2\) up to a common constant, by the displayed fields.
+The flux reflection is a real orthogonal involution and the two-conversion trace is
+\begin{equation}\label{e36}
+                     Q_M(p)=\frac{4c^2s^2 A_1 A_2}
+                          {(c^2 A_2+s^2 A_1)^2}>0
+\end{equation}
+for \(p\in I,\ cs\ne0\).
+The two off-diagonal entries have the same sign.
+For special values there can be complete conversion at one momentum.
+This does not diminish \eqref{e36}.
+
+We now identify this optical calculation with transport on the positive spectral subspace of \(M\), using \eqref{e30}.
+In the interior, \(M\) commutes with \(A\) and has symbol eigenvalues \(0,\pm h_o,\pm h_e\).
+Away from the axes its sign and longitudinal projections on the annulus are obtained by applying a smooth function to \(M/\sqrt A\) on the three summands, or simply by the polynomials \((M^2/A\pm M/\sqrt A)/2\) off the finite kernel.
+Interior functional calculus makes these pseudodifferential there.
+The physical positive trace is the trace of \(e^{-iT\sqrt A}f(\hbar\sqrt A)\) with the positive projection.
+
+At a regular impact take a positive incident wave and solve the first-order Maxwell boundary equations.
+The relation \(MX=\omega X\) supplies the natural tangential row, divergence vanishes, and \(D(\mathcal W X)_\nu=0\) follows from the normal curl of \((CX)_{\mathrm{tan}}=0\).
+Uniqueness of the outgoing solution for the completion gives exactly that physical transfer.
+The normal energy flux used in \eqref{e36} agrees with norm squared times normal group velocity up to the same constant on both sheets, either by differentiating the Hermitian eigenvalue equation or directly by Poynting's identity.
+
+The participating physical lines have continuous real frames along the disk given by \(E_b>0\) or \(H_b>0\) and the curl relations, normalized in energy.
+The vector \(b\) has the same orientation at the two ends of each leg.
+The evolution equation divided by \(i\) is a real first-order hyperbolic system.
+Hence transport after the scalar half-density and Maslov factors is a continuous real isometry on each framed line, equal to \(+1\).
+A change of frame at a caustic does not change this calculation.
+As \(h\downarrow0\) at fixed \(\delta,p\in I\) the two labeled canonical graphs converge through identity returns to the equal-metric hemisphere.
+Only their scalar geometric factors are continued to equality.
+By \eqref{e18} the geometric sign is \(+1\) in dimension three.
+The cyclic traces are both \(+Q_M\).
+
+On the spherical table every regular branch conserves \(p\), so has positive minimum flight time at fixed regular \(p\).
+
+On a sufficiently small outward wall deformation, the projected optical coballs at the wall are \emph{strictly} nested with uniform gap, since on the original sphere the optical axis is normal and \(s_2(R_*)>s_1(R_*)\).
+The same holds on a small collar.
+Extend both warps there with positive derivative and with this ordering.
+The time argument of Section~\ref{s2} now applies, and finite-prefix exclusions follow from Section~\ref{s8.2}.
+Thus the regular-tree proof of \eqref{e17} is applicable with the positive physical projection.
+In the cutoff estimate use \(0\le f(\hbar\sqrt A)\Pi_+\le f(\hbar\sqrt A)\).
+Formula \eqref{e31} or the principal ranks give \eqref{e3}.
+
+The wall variation in Section~\ref{s4} applies to the two nested metrics.
+Choose the graph small for both convexity margins, for Euclidean convexity and for the strict boundary gap.
+The same protected-frame estimate holds, since both spherical flights are equivariant for rotations.
+The first-hit argument uses each warp separately.
+This gives a wall with no open umbilic patch simultaneously for all constants \(c,s\) in \eqref{e2}, which do not change the geometry.
+Formula \eqref{e19} yields in particular
+\begin{equation}\label{e37}
+              \D(a,C)\ \ge\ \frac{1}{2\pi}
+                             \int_I p Q_M(p)\,dp>0 .
+\end{equation}
+The angular frame factor is \(\sigma_2\sigma_1=8\pi^2\), of which at least half survives.
+This proves Theorem~\ref{C} on both the original and deformed tables.
+
+A constant rotation \(X'=(C X,D X)\) instead gives an isospectral PEC formulation with the positive constitutive weight \(\mathcal W'=O\mathcal W O^t\), \(O\) having rows \(C,D\) acting on the field slots.
+The unweighted curl matrix commutes with \(O\).
+The off-diagonal block is \(cs(\mu_m I-\epsilon)\).
+Thus the PEC formulation requires a magnetoelectric material.
+In the purely dielectric spherical case \eqref{e36} is zero for PEC and PMC.
+
+\section*{Computational checks}
+The companion script checks finite instances of word balance, Abel moments, reflection and flux identities, cutoff inequalities, Maxwell symbols and Rayleigh root brackets. Quadrature tests the truncated angular inversion, the crystal perturbation and the area terms in dimensions three and five. The measure estimates and spectral limits are analytic.
+
+\section*{Acknowledgments}
+The authors gratefully acknowledge the assistance of AI tools (Antigravity and Codex) in proof exploration, mathematical verification, and manuscript preparation. All mathematical statements, proofs, and conclusions have been independently verified by the authors, who take full responsibility for the content of this work.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{CFLV}
+M.~Capoferri, L.~Friedlander, M.~Levitin and D.~Vassiliev,
+\href{https://doi.org/10.1007/s12220-023-01269-y}{Two-term spectral asymptotics in linear elasticity},
+\emph{J. Geom. Anal.} \textbf{33} (2023), no.~8, article~242.
+
+\bibitem{IvrSurvey}
+V.~Ivrii, \href{https://arxiv.org/abs/1608.03963}{100 years of Weyl's law},
+\emph{Bull. Math. Sci.} \textbf{6} (2016), 379--452.
+
+\bibitem{Ivr}
+V.~Ivrii, \emph{Microlocal Analysis, Sharp Spectral Asymptotics and Applications},
+vols.~I and II, Springer, Cham, 2019. Section and theorem numbers refer to the
+\href{https://www.math.toronto.edu/ivrii/Victor_Ivrii_Microlocal_Analysis\%2C_Sharp_Spectral_Asymptotics_and_Applications.pdf}{author's online text}.
+
+\bibitem{JSS}
+D.~Jakobson, Yu.~Safarov and A.~Strohmaier,
+\href{https://doi.org/10.1353/ajm.2015.0027}{The semiclassical theory of discontinuous systems and ray-splitting billiards},
+with an appendix by Y.~Colin de Verdière,
+\emph{Amer. J. Math.} \textbf{137} (2015), no.~4, 859--906.
+
+\bibitem{LS}
+I.~V. Lindell and A.~H. Sihvola,
+\href{https://arxiv.org/abs/physics/0503232}{Perfect electromagnetic conductor},
+arXiv:physics/0503232, Section~4.
+
+\bibitem{NS}
+M.~Novitskii and Yu.~Safarov,
+\href{https://arxiv.org/abs/math/0110134}{Periodic points of quasianalytic Hamiltonian billiards},
+in \emph{Entire Functions in Modern Analysis}, Israel Math. Conf. Proc. \textbf{15},
+Bar-Ilan University, Ramat Gan, 2001, 269--287.
+
+\bibitem{Convex}
+Q.~Peng and P.~Wu,
+\href{https://doi.org/10.5281/zenodo.25661631}{Periodic trajectories in convex Riemannian billiards: analytic rigidity and Gevrey examples}, preprint (2026).
+
+\bibitem{Elastic}
+Q.~Peng and P.~Wu,
+\href{https://doi.org/10.5281/zenodo.25229673}{Two-term and pointwise Weyl laws for coupled elasticity on noncircular algebraic domains, balls and spherical shells}, preprint (2026).
+
+\bibitem{Quant}
+Q.~Peng and P.~Wu,
+\href{https://github.com/zxcipo753/unconditional-quantitative-two-term-weyl-law}{Unconditional quantitative two-term Weyl laws on smooth bounded Euclidean domains}, preprint (2026).
+
+\bibitem{Saf}
+Yu.~G. Safarov,
+\href{https://www.mathnet.ru/eng/im1228}{Exact asymptotics of the spectrum of a boundary value problem, and periodic billiards},
+\emph{Math. USSR-Izv.} \textbf{33} (1989), no.~3, Section~4 and Examples~6.1 and~6.3.
+
+\bibitem{SUV}
+P.~Stefanov, G.~Uhlmann and A.~Vasy,
+\href{https://arxiv.org/abs/1904.03842}{The transmission problem in linear isotropic elasticity},
+arXiv:1904.03842, Sections~2 and~4--6.
+
+\bibitem{Vas}
+D.~G. Vasil'ev,
+\href{https://doi.org/10.1007/BF01083689}{Two-term asymptotics of the spectrum of a boundary-value problem under an interior reflection of general form},
+\emph{Funct. Anal. Appl.} \textbf{18} (1984), no.~4, 267--277.
+
+\bibitem{Snell}
+P.~Wu and Q.~Peng,
+\href{https://doi.org/10.5281/zenodo.25227524}{Finite-order nondegeneracy and measure-zero periodic trajectories for algebraic, polyhedral, and concentric transmission billiards}, preprint (2026).
+
+\bibitem{Clusters}
+P.~Wu and Q.~Peng,
+\href{https://doi.org/10.5281/zenodo.25673087}{Spectral clusters and Weyl remainders in Riemannian billiards of variable curvature}, preprint (2026).
+\end{thebibliography}
+\end{document}
