@@ -1,3 +1,5 @@
+Archive: https://doi.org/10.5281/zenodo.25679996 (Concept DOI: https://doi.org/10.5281/zenodo.25679995)
+
 # Mode-converting billiard trajectories and failure of two-term Weyl laws for multi-speed systems
 
 Peiwei Wu and Qian Peng · December 27, 2026
