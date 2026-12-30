@@ -38,11 +38,15 @@ def intervals():
     check(new[0]/new[3] == F(273, 311) < F(60, 67), "bridge")
     gaps = [(initial[1], half), (initial[3], new[0]), (q, F(3, 4))]
     ids = set()
+    gevrey_ids = set()
     for j, extra in product(range(1, 257), (False, True)):
         a, b, c, d, m = pair(j, extra)
         A, B, C, D, _ = pair(j+1, extra)
         check(m not in ids and 0 < a < b < c < d < q, "row")
         ids.add(m)
+        exponent = 2**(j*j)+int(extra)
+        check(exponent not in gevrey_ids, "Gevrey row labels")
+        gevrey_ids.add(exponent)
         check(a/d < B/C and A/D < b/c, "strict neighbor overlap")
         if extra:
             check(d < A and a/d < A/D and b/c < B/C, "new order")
@@ -116,9 +120,9 @@ def bounds():
           < F(1, 2**36), "curvature")
     check(2*delta+16*h < F(3,25), "flight time")
     check(16*h+3*2**56*h < F(1,64), "additive time derivative bound")
-    for d in range(3, 151):
+    for d in range(2, 151):
         g = F(d, 2*(d-1))
-        check(d*(1-2*g)+2*g == 0 and g <= F(3,4), "physical endpoint")
+        check(d*(1-2*g)+2*g == 0 and (g == 1 if d == 2 else g <= F(3,4)), "physical endpoint")
         check((g == F(d,d+1)) == (d == 3), "range discrepancy")
     for k in range(1, 25):
         # Abel inverse of F(x)=(1-x)^k on [0,1], followed by forward beta.
@@ -172,7 +176,7 @@ def refl(make, weights):
 
 def elasticity():
     tests = 0
-    for dim in (3,4,5,8):
+    for dim in (2,3,4,5,8):
         for p,a,b in [(F(2,5),F(3,4),F(9,5)), (F(3,7),F(6,5),F(3,2)),
                       (F(2),F(1),F(2)), (F(0),F(1),F(3)), (F(3),F(1),F(2))]:
             lam = (p*p+b*b)/(p*p+a*a)-2
@@ -207,8 +211,17 @@ def elasticity():
           and (1-c*c)*(4-c*c)<4 and 3 < 4-2*d*d < 4-2*c*c < 4, "witness")
     def qfun(x):return 4*x/(1+x)**2
     check(qfun(F(1,8)) == F(32,81) and qfun(F(3,32)) == F(384,1225), "q floors")
-    check(min(F(32,81),F(384,1225),F(22,78)) > F(1,4), "strict margins")
-    check((d*d-c*c)*F(4,8)*F(1,2)*F(1,4)**2 == F(135,1048576), "retained coefficient")
+    check(min(F(32,81),F(384,1225)) > F(1,4), "coarse margins")
+    # Unit slowness pair (1,2). The angular integral and the
+    # absolute-sine average leave a factor Delta(p^2)/4.
+    lo,hi = F(27,100),F(29,100)
+    amin,amax = F(13,8),F(5,3)
+    check(lo<c*c<d*d<hi and amin**2<(1-d*d)*(4-d*d)
+          and (1-c*c)*(4-c*c)<amax**2, "sharper shear bracket")
+    check(3<4-2*hi<4-2*lo<F(7,2), "traction bracket")
+    for x,y in [(lo/amax,hi/amin),(4*lo*amin/F(7,2)**2,4*hi*amax/9)]:
+        check(F(1,7)<x<y<1 and qfun(F(1,7))==F(7,16), "both conversion floors")
+    check((d*d-c*c)*F(999,1000)*F(7,16)/4>F(9,10000), "detuning floor")
     print(f"PASS exact elasticity: {tests} full matrix solves, both cyclic cuts, SH and retained coefficient")
 
 
@@ -258,9 +271,12 @@ def systems():
         if len(changes)>=3:
             check(2*sum(speeds[i] for i in word)>=
                   3*min(speeds[i]+speeds[j] for i,j in changes), "edge time")
-    for dim in range(3,11):
+    for dim in range(2,11):
+        rank = 0
         for n in range(1,30):
-            check(comb(dim+n-2,n) > n, "wall jet ranks")
+            rank += comb(dim+n-2,n)
+            check(rank == comb(dim+n-1,n)-1 and
+                  (rank == n if dim == 2 else rank > n), "cumulative wall jet ranks")
     # Scalar coefficient transported by symplectic blocks at successive folds.
     fac, increment, total = F(1), F(0), F(0)
     for a,k in [(F(4,7),F(9,4)),(F(1,3),F(16,25)),(F(5,2),F(25,9))]:
@@ -699,17 +715,19 @@ def pinched_metric():
           "upper plateau")
     optical_check(F(15, 64)*(1+F(1, 128)) < p0/2 < p1/2 < F(15, 32),
           "lower plateau")
-    lo, hi = F(1, 4), F(3, 10)
+    lo, hi = F(27,100), F(29,100)
     optical_check(lo < p0*p0 < p1*p1 < hi, "p^2 bracket")
-    optical_check(F(3, 2)**2 < (1-hi)*(4-hi) < (1-lo)*(4-lo) < 4, "ab bracket")
-    optical_check(3 < 4-2*hi < 4-2*lo < 4, "H bracket")
-    for x, y, lower in [(lo/2, hi/F(3, 2), F(32, 81)),
-                        (4*lo*F(3, 2)/16, 4*hi*2/9, F(384, 1225))]:
-        optical_check(0 < x < y < 1 and 4*x/(1+x)**2 == lower > F(1, 4),
-              "q monotone bounds")
-    optical_check(F(22, 78) > F(1, 4), "phase loss bound")
-    optical_check(F(4, 8)*(p1*p1-p0*p0)/2/4/4 == F(135, 1048576),
-          "pi times detuning bound")
+    ab_lo, ab_hi = F(13,8), F(5,3)
+    optical_check(ab_lo**2 < (1-p1*p1)*(4-p1*p1)
+                  < (1-p0*p0)*(4-p0*p0) < ab_hi**2, "ab bracket")
+    optical_check(3 < 4-2*hi < 4-2*lo < F(7,2), "H bracket")
+    for x, y in [(lo/ab_hi, hi/ab_lo),
+                 (4*lo*ab_lo/F(7,2)**2, 4*hi*ab_hi/9)]:
+        optical_check(F(1,7) < x < y < 1 and 4*x/(1+x)**2 > F(7,16),
+                      "q monotone bounds")
+    optical_check(F(4,7)/(1+F(1,7))**2 == F(7,16), "common conversion floor")
+    optical_check((p1*p1-p0*p0)*F(999,1000)*F(7,64)>F(9,10000),
+          "lower bound with both cyclic cuts")
 
 
 def apply_diagonal(d, x):
@@ -953,10 +971,139 @@ def parity_models():
                   == ((bits >> (2*i+j)) & 1), "transpose sign")
 
 
+def walk_moments():
+    """Sum short return words independently of the two-component shift."""
+    a, b = F(3, 5), F(4, 5)
+    direction = (1, -1)
+    tests = 0
+    for J, symmetry in [(((a, -b), (b, a)), -1),
+                        (((a, b), (b, -a)), 1),
+                        (((0, F(1)), (F(1), 0)), 1)]:
+        for lo, hi in [(-12, 12), (0, 0), (0, 1), (-2, 1), (-1, 4)]:
+            for start in (0, 1):
+                state = {(0, start): F(1)}
+                for step in range(1, 11):
+                    new = {}
+                    for (pos, label), amp in state.items():
+                        dest = pos + direction[label]
+                        if lo <= dest <= hi:
+                            for nxt in (0, 1):
+                                key = (dest, nxt)
+                                new[key] = new.get(key, 0) + J[nxt][label]*amp
+                    check(sum(x*x for x in new.values()) <=
+                          sum(x*x for x in state.values()), "walk contraction")
+                    state = new
+                    ret = new.get((0, start), 0)
+                    if step % 2:
+                        check(ret == 0, "odd walk")
+                        continue
+                    r = step//2
+                    total = F(0)
+                    for slots in combinations(range(1, step), r-1):
+                        word = [start] + [start if k in slots else 1-start
+                                          for k in range(1, step)]
+                        pos, amp = 0, F(1)
+                        for x, y in zip(word, word[1:]+word[:1]):
+                            pos += direction[x]
+                            if not lo <= pos <= hi:
+                                break
+                            amp *= J[y][x]
+                        else:
+                            check(pos == 0, "balance")
+                            total += amp
+                    check(ret == total, "return moment")
+                    tests += 1
+                    if lo == -12:
+                        q = J[1][0]**2
+                        if r == 1:
+                            check(ret == symmetry*q, "first harmonic")
+                        if r == 2:
+                            check(ret == 3*q*q-2*q, "four-flight harmonic")
+                    if (lo, hi) == (0, 1):
+                        check(ret == ((J[1][0]*J[0][1])**r if start == 0 else 0),
+                              "two sites, including a completely converting cycle")
+    check(tests == 150, "walk test count")
+    print("PASS exact walk: 150 diagonal moments, two-site cycle and four-flight harmonic")
+
+
+def interval_density():
+    """Test the even-interval singularity using the finite resolvent at z=i."""
+    cases = 0
+    for a, b in [(F(3,5), F(4,5)), (F(5,13), F(12,13)), (F(41,841), F(840,841))]:
+        check(a*a+b*b == 1, "unitary coin")
+        for n in range(1, 13):
+            d = [[F(0)]*(2*n) for _ in range(2*n)]
+            for j in range(n):
+                # Shift first and apply the rotation at the arrival site.
+                if j:
+                    d[2*j][2*j-2], d[2*j+1][2*j-2] = a, b
+                if j+1 < n:
+                    d[2*j][2*j+3], d[2*j+1][2*j+3] = -b, a
+            # Re (I-iD)^{-1} = (I+D^2)^{-1} for a real matrix.
+            mat2 = mul(d, d)
+            for k in range(2*n):
+                mat2[k][k] += 1
+            value = 2*inverse(mat2)[0][0]-1
+            check(value == (1 if n % 2 else 2/(a*a)-1), "interval density at pi/2")
+            cases += 1
+    check(cases == 36, "interval count")
+    print("PASS exact interval densities: 36 resolvents at the middle of the band")
+
+
+def principal_minors():
+    """Test the signed determinant ratio, including repeated and closed speeds."""
+    def determinant(rows):
+        if not rows:
+            return 1
+        return sum((-1)**j*x*determinant([r[:j]+r[j+1:] for r in rows[1:]])
+                   for j, x in enumerate(rows[0]))
+
+    # Diagonal flux conjugation preserves principal minors.
+    u = [[1, 0], [1, 1], [0, 1], [1, -1]]
+    count = 0
+    for z in [[F(3,2), F(9,7), F(2,5), F(8,11)],
+              [F(2), F(2), F(3), F(4)]]:
+        def gram(weights):
+            return mul(tr(u), mul(diag(weights), u))
+        k = mul(mul(u, inverse(gram(z))), tr(u))
+        jmat = [[2*k[i][j]*z[j] - int(i == j) for j in range(4)]
+                for i in range(4)]
+        groups = sorted(set(z))
+        for bits in product((False, True), repeat=len(groups)):
+            p = [i for i in range(4) if bits[groups.index(z[i])]]
+            signed = [-x if i in p else x for i, x in enumerate(z)]
+            minor = determinant([[jmat[i][j] for j in p] for i in p])
+            check(minor*determinant(gram(z)) == (-1)**len(p)*determinant(gram(signed)),
+                  "speed-space principal minor")
+            count += 1
+
+    # One closed coordinate of weight i and three open coordinates of
+    # weights 1,2,4. W is the span of the all-ones vector.
+    def cdet(rows):
+        if not rows:
+            return (F(1), F(0))
+        terms = [cmul(x, cdet([r[:j]+r[j+1:] for r in rows[1:]]))
+                 for j, x in enumerate(rows[0])]
+        return tuple(sum((-1)**j*t[d] for j,t in enumerate(terms))
+                     for d in (0, 1))
+    z = [1, 2, 4]
+    jmat = [[(F(7*b,25)-int(i == j), -F(b,25)) for j,b in enumerate(z)]
+            for i in range(3)]
+    for bits in product((False, True), repeat=3):
+        p = [i for i in range(3) if bits[i]]
+        m = cdet([[jmat[i][j] for j in p] for i in p])
+        sign = (-1)**len(p)
+        check(cmul(m, (7, 1)) == (sign*(7-2*sum(z[i] for i in p)), sign),
+              "complex minor with evanescence")
+        count += 1
+    check(count == 32, "minor test count")
+    print("PASS exact principal minors: 24 real and 8 complex sign changes")
+
+
 def main():
     systems_tests = (intervals, bounds, elasticity, systems, contractions,
                      maxwell, rayleigh_and_area, metric_check, crystal,
-                     area_derivatives)
+                     area_derivatives, walk_moments, interval_density, principal_minors)
     optics_tests = (elastic, pinched_metric, confocals, marked_flips,
                     meridians, residue_tests, flex_and_norms, parity_models)
     for test in systems_tests:

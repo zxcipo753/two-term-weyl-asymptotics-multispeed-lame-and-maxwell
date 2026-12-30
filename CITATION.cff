@@ -2,8 +2,8 @@ cff-version: "1.2.0"
 message: "Please cite the paper by Peiwei Wu and Qian Peng when using these results or calculations."
 type: software
 title: "Two-term Weyl laws for multi-speed systems, Lamé elasticity and Maxwell fields"
-version: "v2.0.0"
-date-released: "2026-12-27"
+version: "2.0.1"
+date-released: "2026-12-28"
 repository-code: "https://github.com/zxcipo753/two-term-weyl-asymptotics-multispeed-lame-and-maxwell"
 authors:
   - family-names: "Wu"
@@ -30,4 +30,4 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0009-2486-2485"
   year: 2026
   month: 12
-  url: "https://doi.org/10.5281/zenodo.25679995"
+  url: "https://doi.org/10.5281/zenodo.25681776"
